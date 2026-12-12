@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding Guest & Gift Tracker</title>
     <!-- Favicon & Thumbnail -->
-    <link rel="icon" type="image/png" href="https://files.catbox.moe/s1opzr.png">
-    <meta property="og:image" content="https://files.catbox.moe/s1opzr.png">
+    <link rel="icon" type="image/png" href="https://files.catbox.moe/8nn9vn.jpg">
+    <meta property="og:image" content="https://files.catbox.moe/8nn9vn.jpg">
     
     <!-- Preconnect untuk Optimalisasi Kecepatan -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,6 @@
             letter-spacing: 0.03em;
         }
 
-        /* Editorial Dark Card Surface ala image_3a0d2e.jpg */
         .editorial-card {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
@@ -53,13 +52,11 @@
             border-color: #444444;
         }
 
-        /* Metallic Gradient Banner ala Footer image_3a0d2e.jpg */
         .metallic-banner {
             background: linear-gradient(125deg, #2b2b2b 0%, #181818 45%, #121212 100%);
             border: 1px solid #333333;
         }
 
-        /* Input Styling Dark Monokrom */
         .editorial-input {
             background-color: #121212;
             border: 1px solid #2E2E2E;
@@ -75,7 +72,6 @@
             color: #5E5E62;
         }
 
-        /* Tombol Utama Putih/Perak ala CTA image_3a0d2e.jpg */
         .btn-editorial-primary {
             background-color: #E5E5E5;
             color: #111111;
@@ -238,12 +234,15 @@
             
             <!-- FORM LOGIN -->
             <div id="loginBox" class="space-y-5">
-                <div>
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 mb-1">WEDDING MANAGEMENT SYSTEM</p>
-                    <h1 class="font-display text-4xl uppercase text-white tracking-wide">GUEST & GIFT TRACKER</h1>
-                    <p class="text-xs text-zinc-400 mt-1">Masuk untuk mengelola catatan tamu, amplop, dan kado pernikahan.</p>
+                <div class="flex items-center gap-3.5">
+                    <img src="https://files.catbox.moe/8nn9vn.jpg" alt="Logo" class="w-12 h-12 rounded-full object-cover border border-zinc-700 shrink-0">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 mb-0.5">WEDDING MANAGEMENT SYSTEM</p>
+                        <h1 class="font-display text-3xl uppercase text-white tracking-wide leading-none">GUEST & GIFT TRACKER</h1>
+                    </div>
                 </div>
-                <div class="space-y-3 pt-2">
+                <p class="text-xs text-zinc-400">Masuk untuk mengelola catatan tamu, amplop, dan kado pernikahan.</p>
+                <div class="space-y-3 pt-1">
                     <div>
                         <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nama Pengguna</label>
                         <input type="text" id="loginUsername" placeholder="Contoh: Erza&Karin" class="w-full px-4 py-3 rounded-lg editorial-input text-xs">
@@ -264,12 +263,15 @@
 
             <!-- FORM DAFTAR AKUN BARU -->
             <div id="registerBox" class="space-y-5 hidden">
-                <div>
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 mb-1">REGISTRASI PENGGUNA</p>
-                    <h1 class="font-display text-4xl uppercase text-white tracking-wide">BUAT AKUN BARU</h1>
-                    <p class="text-xs text-zinc-400 mt-1">Format username wajib tanpa spasi dan diawali huruf kapital (Contoh: Erza&Karin).</p>
+                <div class="flex items-center gap-3.5">
+                    <img src="https://files.catbox.moe/8nn9vn.jpg" alt="Logo" class="w-12 h-12 rounded-full object-cover border border-zinc-700 shrink-0">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 mb-0.5">REGISTRASI PENGGUNA</p>
+                        <h1 class="font-display text-3xl uppercase text-white tracking-wide leading-none">BUAT AKUN BARU</h1>
+                    </div>
                 </div>
-                <div class="space-y-3 pt-2">
+                <p class="text-xs text-zinc-400">Format username wajib tanpa spasi dan diawali huruf kapital (Contoh: Erza&Karin).</p>
+                <div class="space-y-3 pt-1">
                     <div>
                         <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nama Pengguna</label>
                         <input type="text" id="regUsername" placeholder="Contoh: Erza&Karin" class="w-full px-4 py-3 rounded-lg editorial-input text-xs">
@@ -322,11 +324,11 @@
     <!-- MAIN DASHBOARD -->
     <div id="dashboardSection" class="hidden min-h-screen flex flex-col justify-between">
         <div>
-            <!-- Navbar Minimalis ala image_3a0d2e.jpg -->
+            <!-- Navbar Minimalis dengan Logo Bulat -->
             <nav class="bg-[#111111]/90 backdrop-blur-md border-b border-[#262626] sticky top-0 z-40 no-print">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-3">
                     <div class="flex items-center space-x-3">
-                        <div class="font-display text-2xl tracking-wider text-white select-none">WT.</div>
+                        <img src="https://files.catbox.moe/8nn9vn.jpg" alt="Logo" class="w-9 h-9 rounded-full object-cover border border-zinc-700 select-none">
                         <div class="h-5 w-[1px] bg-zinc-800"></div>
                         <div class="flex flex-col">
                             <span class="font-bold text-xs tracking-wide text-white" id="displayUsername">Erza&Karin</span>
@@ -343,13 +345,13 @@
                 </div>
             </nav>
 
-            <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7">
                 
-                <!-- HERO HEADER RINGKAS ALA EDITORIAL -->
-                <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#242424] pb-6 no-print">
+                <!-- HERO HEADER RINGKAS & PROPORSIONAL (TIDAK TERLALU BESAR) -->
+                <div class="mb-7 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#242424] pb-5 no-print">
                     <div>
-                        <p class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 mb-1">DIGITAL WEDDING RECEPTION LEDGER</p>
-                        <h1 class="font-display text-4xl sm:text-5xl uppercase text-white leading-none tracking-wide" id="heroCoupleTitle">WEDDING TRACKER</h1>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 mb-1">DIGITAL WEDDING RECEPTION LEDGER</p>
+                        <h1 class="text-lg sm:text-xl font-semibold text-zinc-200 tracking-wide" id="heroCoupleTitle">Wedding Tracker</h1>
                     </div>
                     <div class="flex items-center gap-2 text-xs text-zinc-400">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -406,19 +408,19 @@
                         <p class="text-xs text-gray-600 mt-0.5" id="printFilterSummary"></p>
                     </div>
 
-                    <!-- STATS BAR ALA IMAGE_3A0D2E.JPG -->
+                    <!-- STATS BAR (UKURAN HURUF DIPERKECIL & FONT NORMAL TIDAK BOLD) -->
                     <div class="grid grid-cols-1 md:grid-cols-3 editorial-card rounded-2xl divide-y md:divide-y-0 md:divide-x divide-[#2C2C2C] no-print">
-                        <div class="p-6 text-center">
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-2">TOTAL TERKUMPUL</span>
-                            <h3 id="statTotalNominal" class="font-display text-3xl sm:text-4xl text-white tracking-wide">Rp 0</h3>
+                        <div class="p-5 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-1.5">TOTAL TERKUMPUL</span>
+                            <h3 id="statTotalNominal" class="text-xl sm:text-2xl font-normal text-zinc-100 tracking-wide">Rp 0</h3>
                         </div>
-                        <div class="p-6 text-center">
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-2">TOTAL KEHADIRAN TAMU</span>
-                            <h3 id="statTotalTamu" class="font-display text-3xl sm:text-4xl text-white tracking-wide">0 ORANG</h3>
+                        <div class="p-5 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-1.5">TOTAL KEHADIRAN TAMU</span>
+                            <h3 id="statTotalTamu" class="text-xl sm:text-2xl font-normal text-zinc-100 tracking-wide">0 Orang</h3>
                         </div>
-                        <div class="p-6 text-center">
-                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-2">NOMINAL TERBESAR</span>
-                            <h3 id="statMaxNominal" class="font-display text-3xl sm:text-4xl text-white tracking-wide">Rp 0</h3>
+                        <div class="p-5 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-1.5">NOMINAL TERBESAR</span>
+                            <h3 id="statMaxNominal" class="text-xl sm:text-2xl font-normal text-zinc-100 tracking-wide">Rp 0</h3>
                         </div>
                     </div>
 
@@ -483,7 +485,6 @@
                                 <tbody id="guestTableBody" class="divide-y divide-[#222222] text-zinc-200">
                                     <!-- Data injected via DocumentFragment -->
                                 </tbody>
-                                <!-- RINGKASAN TOTAL DI BAWAH TABEL (MUNCUL SAAT TAMPIL & CETAK PDF) -->
                                 <tfoot>
                                     <tr class="border-t-2 border-[#333333] bg-[#161616] font-bold text-white">
                                         <td colspan="3" class="py-3.5 px-4 text-right uppercase text-[11px] tracking-wider text-zinc-300">
@@ -527,11 +528,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 editorial-card rounded-2xl divide-y md:divide-y-0 md:divide-x divide-[#2C2C2C] no-print">
                         <div class="p-5 text-center">
                             <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-1.5">TOTAL KADO DITERIMA</span>
-                            <h3 id="totalGiftCount" class="font-display text-3xl text-white tracking-wide">0 ITEM</h3>
+                            <h3 id="totalGiftCount" class="text-xl sm:text-2xl font-normal text-zinc-100 tracking-wide">0 Item</h3>
                         </div>
                         <div class="p-5 text-center">
                             <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-1.5">TOTAL ESTIMASI NILAI KADO</span>
-                            <h3 id="totalGiftEstimate" class="font-display text-3xl text-white tracking-wide">Rp 0</h3>
+                            <h3 id="totalGiftEstimate" class="text-xl sm:text-2xl font-normal text-zinc-100 tracking-wide">Rp 0</h3>
                         </div>
                     </div>
 
@@ -701,12 +702,12 @@
             </main>
         </div>
 
-        <!-- FOOTER BANNER ALA IMAGE_3A0D2E.JPG -->
+        <!-- FOOTER BANNER -->
         <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 pt-4 no-print">
             <div class="metallic-banner rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                     <h3 class="font-display text-2xl sm:text-3xl uppercase text-white tracking-wide">REKAPITULASI AKURAT & REAL-TIME ✦</h3>
-                    <p class="text-xs text-zinc-400 mt-1">Data tersimpan otomatis di penyimpanan lokal browser dan tersinkron ke Google Sheets.</p>
+                    <p class="text-xs text-zinc-400 mt-1">Data tersimpan otomatis di penyimpanan lokal browser dan tersinkron ke sheet khusus akun Anda.</p>
                 </div>
                 <button onclick="switchTab('data')" class="px-5 py-2.5 rounded-lg btn-editorial-primary text-xs uppercase whitespace-nowrap">
                     Lihat Rekap Data ↗
@@ -715,7 +716,7 @@
         </footer>
     </div>
 
-    <!-- LOGIKA JAVASCRIPT APP (OPTIMIZED PAGINATION + FRAGMENT RENDER + MULTI-FILTER + PRINT) -->
+    <!-- LOGIKA JAVASCRIPT APP -->
     <script>
         const STORAGE_KEYS = {
             USER: "wt_session_user_v2",
@@ -731,7 +732,6 @@
         let filteredGuestList = [];
         let filteredGiftList = [];
 
-        // State Pagination
         let guestPage = 1;
         let guestLimit = 15;
         let giftPage = 1;
@@ -1140,7 +1140,7 @@
             }
 
             document.getElementById("statTotalNominal").textContent = `Rp ${totalNominal.toLocaleString('id-ID')}`;
-            document.getElementById("statTotalTamu").textContent = `${totalTamu} ORANG`;
+            document.getElementById("statTotalTamu").textContent = `${totalTamu} Orang`;
             document.getElementById("statMaxNominal").textContent = `Rp ${maxNominal.toLocaleString('id-ID')}`;
         }
 
@@ -1154,13 +1154,10 @@
                 }
             }
 
-            document.getElementById("totalGiftCount").textContent = `${totalItems} ITEM`;
+            document.getElementById("totalGiftCount").textContent = `${totalItems} Item`;
             document.getElementById("totalGiftEstimate").textContent = `Rp ${totalEstimate.toLocaleString('id-ID')}`;
         }
 
-        // =========================================================
-        // 1. PENCARIAN MULTI-KRITERIA & FILTER RENTANG NOMINAL/KADO
-        // =========================================================
         function matchesMultiCriteria(textTarget, rawQuery) {
             if (!rawQuery) return true;
             const keywords = rawQuery.toLowerCase().trim().split(/\s+/);
@@ -1216,9 +1213,6 @@
             applyGiftFilters(true);
         }
 
-        // =========================================================
-        // 2. PAGINATION & DOM FRAGMENT RENDER (PERFORMA TINGGI)
-        // =========================================================
         function changeGuestPageSize() {
             const val = document.getElementById("guestPageSize").value;
             guestLimit = val === "all" ? Infinity : parseInt(val, 10);
@@ -1242,7 +1236,6 @@
                 filteredSum += parseNominalClean(filteredGuestList[i].nominal);
             }
 
-            // Update Footer Ringkasan Total
             document.getElementById("tableGuestFilteredCount").textContent = totalItems;
             document.getElementById("tableGuestTotalFooter").textContent = `Rp ${filteredSum.toLocaleString('id-ID')}`;
 
@@ -1263,7 +1256,6 @@
             const endIdx = Math.min(startIdx + effectiveLimit, totalItems);
             const slice = filteredGuestList.slice(startIdx, endIdx);
 
-            // Render cepat menggunakan DocumentFragment (1x DOM Reflow)
             const fragment = document.createDocumentFragment();
             slice.forEach((item, idx) => {
                 const rowNumber = startIdx + idx + 1;
@@ -1319,7 +1311,6 @@
                 filteredEstimateSum += parseNominalClean(filteredGiftList[i].estimasiHarga || filteredGiftList[i].harga || 0);
             }
 
-            // Update Footer Ringkasan Total Kado
             document.getElementById("tableGiftFilteredCount").textContent = totalItems;
             document.getElementById("tableGiftTotalFooter").textContent = `Rp ${filteredEstimateSum.toLocaleString('id-ID')}`;
 
@@ -1374,34 +1365,27 @@
             document.getElementById("giftNextBtn").disabled = giftPage >= totalPages;
         }
 
-        // =========================================================
-        // 3. KONTROL MODE CETAK PDF RAPI (ORIENTASI + FULL ROWS + FOOTER)
-        // =========================================================
         function printSectionData(section) {
             const orientation = section === 'gift' 
                 ? document.getElementById("printOrientationGift").value 
                 : document.getElementById("printOrientationGuest").value;
 
-            // Terapkan orientasi Portrait / Landscape secara dinamis
             document.getElementById("dynamicPrintStyle").textContent = `@page { size: ${orientation}; margin: 12mm; }`;
 
             const nowStr = "Waktu Cetak: " + new Date().toLocaleString('id-ID');
             document.getElementById("printTimestampGuest").textContent = nowStr;
             document.getElementById("printTimestampGift").textContent = nowStr;
 
-            // Tampilkan keterangan filter aktif di kop cetak
             const rangeSelect = document.getElementById("nominalRangeFilter");
             const rangeLabel = rangeSelect.options[rangeSelect.selectedIndex].text;
             document.getElementById("printFilterSummary").textContent = `Filter: ${rangeLabel}`;
 
-            // Render seluruh baris sebelum dialog print terbuka agar tidak terpotong paginasi
             isPrintingAll = true;
             if (section === 'gift') renderGiftTablePaginated();
             else renderGuestTablePaginated();
 
             window.print();
 
-            // Kembalikan paginasi setelah cetak selesai
             setTimeout(() => {
                 isPrintingAll = false;
                 if (section === 'gift') renderGiftTablePaginated();
@@ -1409,9 +1393,6 @@
             }, 300);
         }
 
-        // =========================================================
-        // CRUD TAMU & KADO (OPTIMISTIC UI + LOCAL PERSISTENCE)
-        // =========================================================
         function promptDeleteGuest(id, type = 'guest') {
             pendingDeleteId = id;
             pendingDeleteType = type;
