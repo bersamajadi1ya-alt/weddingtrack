@@ -3,445 +3,806 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Guest & Gift Tracker - Base Club Theme</title>
+    <title>Wedding Guest & Gift Tracker</title>
     <!-- Favicon & Thumbnail -->
     <link rel="icon" type="image/png" href="https://files.catbox.moe/s1opzr.png">
     <meta property="og:image" content="https://files.catbox.moe/s1opzr.png">
     
+    <!-- Preconnect untuk Optimalisasi Kecepatan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://script.google.com">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-        /* Background Grid Pattern ala Base Club */
-        .bg-grid-pattern {
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 32px 32px;
+    <!-- Dynamic Print Page Orientation Style -->
+    <style id="dynamicPrintStyle">
+        @page { size: portrait; margin: 12mm; }
+    </style>
+
+    <style>
+        :root {
+            --bg-main: #111111;
+            --bg-surface: #1A1A1A;
+            --bg-surface-hover: #222222;
+            --border-subtle: #2C2C2C;
+            --text-primary: #F5F5F5;
+            --text-muted: #8E8E93;
+            --accent-btn: #E5E5E5;
+            --accent-btn-text: #111111;
         }
 
-        /* Custom style untuk kalender input date di mode dark/blue */
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .font-display {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.03em;
+        }
+
+        /* Editorial Dark Card Surface ala image_3a0d2e.jpg */
+        .editorial-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .editorial-card:hover {
+            border-color: #444444;
+        }
+
+        /* Metallic Gradient Banner ala Footer image_3a0d2e.jpg */
+        .metallic-banner {
+            background: linear-gradient(125deg, #2b2b2b 0%, #181818 45%, #121212 100%);
+            border: 1px solid #333333;
+        }
+
+        /* Input Styling Dark Monokrom */
+        .editorial-input {
+            background-color: #121212;
+            border: 1px solid #2E2E2E;
+            color: #F5F5F5;
+            transition: all 0.2s ease;
+        }
+        .editorial-input:focus {
+            outline: none;
+            border-color: #E5E5E5;
+            background-color: #161616;
+        }
+        .editorial-input::placeholder {
+            color: #5E5E62;
+        }
+
+        /* Tombol Utama Putih/Perak ala CTA image_3a0d2e.jpg */
+        .btn-editorial-primary {
+            background-color: #E5E5E5;
+            color: #111111;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            transition: all 0.2s ease;
+        }
+        .btn-editorial-primary:hover {
+            background-color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .btn-editorial-secondary {
+            background-color: #222222;
+            color: #D4D4D8;
+            border: 1px solid #333333;
+            transition: all 0.2s ease;
+        }
+        .btn-editorial-secondary:hover {
+            background-color: #2C2C2C;
+            color: #FFFFFF;
+        }
+
         input[type="date"]::-webkit-calendar-picker-indicator {
             filter: invert(1);
             cursor: pointer;
         }
 
-        /* Styling Khusus Mode Print / Cetak PDF */
+        /* =========================================================
+           KONTROL MODE CETAK PDF YANG RAPI & PROFESIONAL
+           ========================================================= */
         @media print {
-            nav, button, #themePalette, .fixed, #searchInput, #searchGiftInput, .no-print, th:last-child, td:last-child {
+            nav, footer, button, select, input, .fixed, .no-print, .print-hide-col {
                 display: none !important;
             }
             body {
-                background-color: white !important;
-                color: black !important;
+                background-color: #FFFFFF !important;
+                color: #000000 !important;
+                font-size: 11pt !important;
             }
-            #dashboardSection, #tabDataContent, #tabGiftDataContent, .bg-blue-900\/90, .backdrop-blur-md {
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .editorial-card, .metallic-banner {
                 background: transparent !important;
                 box-shadow: none !important;
                 border: none !important;
                 padding: 0 !important;
                 margin: 0 !important;
             }
+            .overflow-x-auto {
+                overflow: visible !important;
+            }
             table {
                 width: 100% !important;
                 border-collapse: collapse !important;
-                color: black !important;
+                color: #000000 !important;
+                margin-top: 10px !important;
             }
-            th, td {
-                border: 1px solid #000 !important;
-                padding: 8px !important;
-                color: black !important;
+            thead {
+                display: table-header-group;
+            }
+            tfoot {
+                display: table-footer-group;
+            }
+            tr {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            th {
+                background-color: #F3F4F6 !important;
+                color: #000000 !important;
+                border: 1px solid #111111 !important;
+                padding: 8px 10px !important;
+                font-weight: 700 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            td {
+                border: 1px solid #333333 !important;
+                padding: 7px 10px !important;
+                color: #000000 !important;
+            }
+            tfoot td {
+                background-color: #EAEAEA !important;
+                font-weight: 800 !important;
+                border-top: 2px solid #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
             .print-title {
                 display: block !important;
                 text-align: center;
-                margin-bottom: 20px;
+                margin-bottom: 16px;
+                border-bottom: 2px solid #000000;
+                padding-bottom: 10px;
+                color: #000000 !important;
+            }
+            .print-footer-note {
+                display: flex !important;
+                justify-content: space-between;
+                margin-top: 16px;
+                font-size: 9pt;
+                color: #333333 !important;
             }
         }
     </style>
 </head>
-<body id="mainBody" class="min-h-screen text-white transition-colors duration-500 bg-[#0052FF] bg-grid-pattern">
+<body id="mainBody" class="min-h-screen antialiased selection:bg-white selection:text-black">
 
     <!-- LINK API BACKEND INTEGRATED -->
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzrCs0nurQWvnxqKhd8YX0N6eRYz35PHdiKPGEFBUIf0LBrGkk5zHW75KK_E8z01F4G/exec";
     </script>
 
-    <!-- FLOATING ICON TEMA WARNA -->
-    <div class="fixed bottom-6 right-6 z-50 no-print">
-        <div id="themePalette" class="hidden mb-3 bg-blue-950/90 backdrop-blur-md p-3 rounded-2xl shadow-2xl border border-blue-800 flex flex-col gap-2">
-            <span class="text-[10px] font-bold text-center text-blue-300 uppercase tracking-wider">Tema Warna</span>
-            <button onclick="setTheme('baseblue')" class="w-8 h-8 rounded-full bg-[#0052FF] mx-auto ring-2 ring-white shadow hover:scale-110 transition" title="Base Blue"></button>
-            <button onclick="setTheme('sage')" class="w-8 h-8 rounded-full bg-emerald-600 mx-auto ring-2 ring-white shadow hover:scale-110 transition" title="Sage Green"></button>
-            <button onclick="setTheme('terracotta')" class="w-8 h-8 rounded-full bg-amber-600 mx-auto ring-2 ring-white shadow hover:scale-110 transition" title="Terracotta"></button>
-            <button onclick="setTheme('charcoal')" class="w-8 h-8 rounded-full bg-stone-800 mx-auto ring-2 ring-white shadow hover:scale-110 transition" title="Charcoal"></button>
-        </div>
-        <button onclick="toggleThemePalette()" class="w-12 h-12 rounded-full bg-white text-blue-900 shadow-xl border border-blue-200 flex items-center justify-center hover:rotate-45 transition duration-300 text-xl font-bold">
-            🎨
-        </button>
-    </div>
-
     <!-- GLOBAL POP-UP NOTIFIKASI -->
-    <div id="popupAlert" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden no-print">
-        <div class="bg-blue-950 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center border border-blue-800">
-            <div id="popupIcon" class="text-3xl mb-2">ℹ️</div>
-            <h3 id="popupTitle" class="text-lg font-bold text-white">Pemberitahuan</h3>
-            <p id="popupMessage" class="text-xs text-blue-200 mt-2 mb-5"></p>
-            <button onclick="closePopup()" id="popupBtn" class="w-full py-2.5 rounded-xl text-blue-950 bg-lime-400 text-xs font-bold shadow transition hover:bg-lime-300">Tutup</button>
+    <div id="popupAlert" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="editorial-card rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div id="popupIcon" class="text-2xl mb-2">✦</div>
+            <h3 id="popupTitle" class="text-base font-bold uppercase tracking-wider text-white">Pemberitahuan</h3>
+            <p id="popupMessage" class="text-xs text-zinc-400 mt-2 mb-5 leading-relaxed"></p>
+            <button onclick="closePopup()" id="popupBtn" class="w-full py-2.5 rounded-lg btn-editorial-primary text-xs uppercase">Tutup</button>
         </div>
     </div>
 
     <!-- POP-UP KONFIRMASI DUPLIKASI NAMA & ALAMAT -->
-    <div id="duplicateConfirmModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden no-print">
-        <div class="bg-blue-950 rounded-2xl max-w-md w-full p-6 shadow-2xl text-left border border-amber-500/50">
-            <div class="text-3xl mb-2 text-center">⚠️</div>
-            <h3 class="text-lg font-bold text-white text-center">Peringatan Duplikasi Data</h3>
-            <p id="duplicateMsg" class="text-xs text-blue-200 mt-2 mb-4 leading-relaxed">
+    <div id="duplicateConfirmModal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="editorial-card rounded-2xl max-w-md w-full p-6 shadow-2xl text-left border-amber-500/40">
+            <div class="text-2xl mb-2 text-center text-amber-400">⚠️</div>
+            <h3 class="text-base font-bold uppercase tracking-wider text-white text-center">Peringatan Duplikasi Data</h3>
+            <p id="duplicateMsg" class="text-xs text-zinc-400 mt-2 mb-5 leading-relaxed">
                 Tamu dengan nama dan alamat yang sama persis sudah terdaftar dalam sistem. 
-                Jika ini adalah orang yang berbeda, mohon ubah atau tambahkan nama panggilan / kode lainnya (misalnya: <em>Budi Santoso (Kantor)</em> atau <em>Budi Santoso (Saudara)</em>).
+                Jika ini adalah orang yang berbeda, mohon tambahkan keterangan (misalnya: <em class="text-zinc-200">Budi Santoso (Kantor)</em>).
             </p>
             <div class="flex gap-2">
-                <button onclick="closeDuplicateModal()" class="w-1/2 py-2.5 rounded-xl bg-blue-900 text-blue-200 text-xs font-semibold hover:bg-blue-800 transition">Perbaiki Nama</button>
-                <button onclick="forceSubmitGuest()" class="w-1/2 py-2.5 rounded-xl bg-amber-500 text-blue-950 text-xs font-bold hover:bg-amber-400 transition shadow">Tetap Simpan</button>
+                <button onclick="closeDuplicateModal()" class="w-1/2 py-2.5 rounded-lg btn-editorial-secondary text-xs font-semibold">Perbaiki Nama</button>
+                <button onclick="forceSubmitGuest()" class="w-1/2 py-2.5 rounded-lg btn-editorial-primary text-xs">Tetap Simpan</button>
             </div>
         </div>
     </div>
 
     <!-- POP-UP KONFIRMASI HAPUS KUSTOM -->
-    <div id="deleteConfirmModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden no-print">
-        <div class="bg-blue-950 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center border border-blue-800">
-            <div class="text-3xl mb-2">⚠️</div>
-            <h3 class="text-lg font-bold text-white">Konfirmasi Hapus</h3>
-            <p class="text-xs text-blue-200 mt-2 mb-5">Apakah Anda yakin ingin menghapus data ini? Data yang sudah dihapus tidak dapat diubah lagi.</p>
+    <div id="deleteConfirmModal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="editorial-card rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="text-2xl mb-2 text-rose-500">✕</div>
+            <h3 class="text-base font-bold uppercase tracking-wider text-white">Konfirmasi Hapus</h3>
+            <p class="text-xs text-zinc-400 mt-2 mb-5">Apakah Anda yakin ingin menghapus data ini secara permanen?</p>
             <div class="flex gap-2">
-                <button onclick="closeDeleteModal()" class="w-1/2 py-2.5 rounded-xl bg-blue-900 text-blue-200 text-xs font-semibold hover:bg-blue-800 transition">Batal</button>
-                <button id="confirmDeleteBtn" class="w-1/2 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition shadow">Hapus</button>
+                <button onclick="closeDeleteModal()" class="w-1/2 py-2.5 rounded-lg btn-editorial-secondary text-xs font-semibold">Batal</button>
+                <button id="confirmDeleteBtn" class="w-1/2 py-2.5 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-500 transition">Hapus</button>
             </div>
         </div>
     </div>
 
     <!-- HALAMAN LOGIN & DAFTAR -->
     <div id="authSection" class="min-h-screen flex items-center justify-center p-4 no-print">
-        <div class="bg-blue-900/60 backdrop-blur-xl rounded-3xl max-w-md w-full p-8 shadow-2xl border border-blue-500/30">
+        <div class="editorial-card rounded-2xl max-w-md w-full p-8 shadow-2xl">
             
             <!-- FORM LOGIN -->
-            <div id="loginBox" class="space-y-4">
-                <div class="text-center">
-                    <div class="w-14 h-14 mx-auto mb-3 rounded-2xl flex items-center justify-center text-2xl shadow-inner bg-lime-400 text-blue-950 font-bold">💍</div>
-                    <h1 class="text-2xl font-extrabold tracking-tight text-white">Masuk Pengguna</h1>
-                    <p class="text-xs text-blue-200 mt-1">Kelola data tamu dan amplop pernikahan Anda.</p>
-                </div>
+            <div id="loginBox" class="space-y-5">
                 <div>
-                    <label class="block text-xs font-medium text-blue-200 mb-1">Nama Pengguna</label>
-                    <input type="text" id="loginUsername" placeholder="Contoh: Rahman&Neyla" class="w-full px-4 py-3 rounded-xl bg-blue-950/80 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 mb-1">WEDDING MANAGEMENT SYSTEM</p>
+                    <h1 class="font-display text-4xl uppercase text-white tracking-wide">GUEST & GIFT TRACKER</h1>
+                    <p class="text-xs text-zinc-400 mt-1">Masuk untuk mengelola catatan tamu, amplop, dan kado pernikahan.</p>
                 </div>
-                <div>
-                    <label class="block text-xs font-medium text-blue-200 mb-1">Password</label>
-                    <input type="password" id="loginPassword" placeholder="Masukkan password..." class="w-full px-4 py-3 rounded-xl bg-blue-950/80 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
+                <div class="space-y-3 pt-2">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nama Pengguna</label>
+                        <input type="text" id="loginUsername" placeholder="Contoh: Erza&Karin" class="w-full px-4 py-3 rounded-lg editorial-input text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Masukkan password..." class="w-full px-4 py-3 rounded-lg editorial-input text-xs">
+                    </div>
                 </div>
-                <button onclick="handleLogin()" id="loginBtn" class="w-full py-3 rounded-xl bg-lime-400 text-blue-950 font-bold text-xs shadow-md transition hover:bg-lime-300">Masuk ke Dashboard</button>
-                <div class="text-center pt-2">
-                    <button onclick="toggleAuthMode('register')" class="text-xs text-blue-200 hover:text-white underline">Belum punya akun? Daftar Akun Baru</button>
+                <button onclick="handleLogin()" id="loginBtn" class="w-full py-3 rounded-lg btn-editorial-primary text-xs uppercase flex items-center justify-center gap-2">
+                    <span>Masuk ke Dashboard</span>
+                    <span>↗</span>
+                </button>
+                <div class="text-center pt-2 border-t border-zinc-800">
+                    <button onclick="toggleAuthMode('register')" class="text-xs text-zinc-400 hover:text-white transition">Belum punya akun? <span class="underline text-zinc-200">Daftar Akun Baru</span></button>
                 </div>
             </div>
 
             <!-- FORM DAFTAR AKUN BARU -->
-            <div id="registerBox" class="space-y-4 hidden">
-                <div class="text-center">
-                    <h1 class="text-2xl font-extrabold tracking-tight text-white">Buat Akun Baru</h1>
-                    <p class="text-xs text-blue-200 mt-1">Format username wajib tanpa spasi, dan berawalan huruf kapital (Contoh : Rahman&Neyla)</p>
-                </div>
+            <div id="registerBox" class="space-y-5 hidden">
                 <div>
-                    <label class="block text-xs font-medium text-blue-200 mb-1">Nama Pengguna</label>
-                    <input type="text" id="regUsername" placeholder="Contoh: Rahman&Neyla" class="w-full px-4 py-3 rounded-xl bg-blue-950/80 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 mb-1">REGISTRASI PENGGUNA</p>
+                    <h1 class="font-display text-4xl uppercase text-white tracking-wide">BUAT AKUN BARU</h1>
+                    <p class="text-xs text-zinc-400 mt-1">Format username wajib tanpa spasi dan diawali huruf kapital (Contoh: Erza&Karin).</p>
                 </div>
-                <div>
-                    <label class="block text-xs font-medium text-blue-200 mb-1">Password</label>
-                    <input type="password" id="regPassword" placeholder="Buat password aman..." class="w-full px-4 py-3 rounded-xl bg-blue-950/80 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
+                <div class="space-y-3 pt-2">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nama Pengguna</label>
+                        <input type="text" id="regUsername" placeholder="Contoh: Erza&Karin" class="w-full px-4 py-3 rounded-lg editorial-input text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Password</label>
+                        <input type="password" id="regPassword" placeholder="Buat password aman..." class="w-full px-4 py-3 rounded-lg editorial-input text-xs">
+                    </div>
                 </div>
-                <button onclick="handleRegister()" id="regBtn" class="w-full py-3 rounded-xl bg-lime-400 text-blue-950 font-bold text-xs shadow-md transition hover:bg-lime-300">Daftar Akun</button>
-                <button onclick="toggleAuthMode('login')" class="w-full py-2.5 rounded-xl bg-blue-950 text-blue-200 font-medium text-xs hover:bg-blue-800 transition">← Kembali ke Halaman Masuk</button>
+                <button onclick="handleRegister()" id="regBtn" class="w-full py-3 rounded-lg btn-editorial-primary text-xs uppercase">Daftar Akun ↗</button>
+                <button onclick="toggleAuthMode('login')" class="w-full py-2.5 rounded-lg btn-editorial-secondary text-xs font-medium">← Kembali ke Halaman Masuk</button>
             </div>
 
         </div>
     </div>
 
     <!-- POP-UP MANDATORI PROFIL (USER BARU) -->
-    <div id="profileModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
-        <div class="bg-blue-950 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-blue-800 max-h-[90vh] overflow-y-auto">
-            <div class="text-center mb-4">
-                <span class="px-3 py-1 text-[10px] font-bold rounded-full bg-lime-400/20 text-lime-400">Wajib Diisi</span>
-                <h3 class="text-xl font-bold mt-2 text-white">Lengkapi Detail Profil Pengguna</h3>
-                <p class="text-xs text-blue-200 mt-1">Harap isi detail profil pernikahan Anda.</p>
+    <div id="profileModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="editorial-card rounded-2xl max-w-lg w-full p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="mb-5">
+                <span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest rounded bg-zinc-800 text-zinc-200 border border-zinc-700">Wajib Diisi</span>
+                <h3 class="font-display text-3xl uppercase mt-2 text-white">Lengkapi Profil Pernikahan</h3>
+                <p class="text-xs text-zinc-400 mt-1">Data ini digunakan untuk kop laporan cetak PDF dan identitas buku tamu.</p>
             </div>
             <form onsubmit="handleSaveProfile(event)" class="space-y-4 text-left">
                 <input type="hidden" id="profFotoUrl" value="">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-blue-200 mb-1">Nama Suami</label>
-                        <input type="text" id="profSuami" required placeholder="M. Nur Rahman" class="w-full px-3 py-2 rounded-xl bg-blue-900 border border-blue-700 text-white text-xs">
+                        <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1">Nama Suami</label>
+                        <input type="text" id="profSuami" required placeholder="Nama Mempelai Pria" class="w-full px-3.5 py-2.5 rounded-lg editorial-input text-xs">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-blue-200 mb-1">Nama Istri</label>
-                        <input type="text" id="profIstri" required placeholder="Neyla Chusniyah" class="w-full px-3 py-2 rounded-xl bg-blue-900 border border-blue-700 text-white text-xs">
+                        <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1">Nama Istri</label>
+                        <input type="text" id="profIstri" required placeholder="Nama Mempelai Wanita" class="w-full px-3.5 py-2.5 rounded-lg editorial-input text-xs">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-blue-200 mb-1">Alamat</label>
-                    <input type="text" id="profAlamat" required placeholder="Contoh: Banyuwangi" class="w-full px-3 py-2 rounded-xl bg-blue-900 border border-blue-700 text-white text-xs">
+                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1">Alamat Acara</label>
+                    <input type="text" id="profAlamat" required placeholder="Contoh: Banyuwangi" class="w-full px-3.5 py-2.5 rounded-lg editorial-input text-xs">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-blue-200 mb-1">Tanggal Pernikahan 📅</label>
-                    <input type="date" id="profTanggal" required class="w-full px-3 py-2 rounded-xl bg-blue-900 border border-blue-700 text-white text-xs cursor-pointer">
+                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1">Tanggal Pernikahan</label>
+                    <input type="date" id="profTanggal" required class="w-full px-3.5 py-2.5 rounded-lg editorial-input text-xs cursor-pointer">
                 </div>
-                <button type="submit" id="saveProfBtn" class="w-full py-3 rounded-xl bg-lime-400 text-blue-950 font-bold text-xs shadow-lg transition mt-4 hover:bg-lime-300">Simpan Profil Saya</button>
+                <button type="submit" id="saveProfBtn" class="w-full py-3 rounded-lg btn-editorial-primary text-xs uppercase mt-4">Simpan Profil Saya ↗</button>
             </form>
         </div>
     </div>
 
     <!-- MAIN DASHBOARD -->
-    <div id="dashboardSection" class="hidden min-h-screen">
-        <!-- Navbar -->
-        <nav class="bg-blue-950/80 backdrop-blur-md border-b border-blue-800 sticky top-0 z-40 no-print">
-            <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
-                <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 rounded-full bg-lime-400 text-blue-950 font-extrabold flex items-center justify-center text-sm shadow-inner">💍</div>
-                    <div class="flex flex-col">
-                        <span class="font-bold text-sm text-white" id="displayUsername">Rahman&Neyla</span>
-                        <span id="connectionStatus" class="text-[9px] text-emerald-400 flex items-center gap-1 font-medium">● Online</span>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-2">
-                    <button onclick="switchTab('input')" id="tabInputBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium transition">Input Tamu</button>
-                    <button onclick="switchTab('data')" id="tabDataBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium transition">Data Tamu</button>
-                    <button onclick="switchTab('giftInput')" id="tabGiftInputBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium transition">Kado dari Tamu</button>
-                    <button onclick="switchTab('profil')" id="tabProfBtn" class="px-3 py-1.5 rounded-xl text-xs font-medium transition">Profil</button>
-                    <button onclick="logout()" class="p-1.5 text-blue-300 hover:text-red-400 text-xs font-medium ml-2" title="Keluar">Keluar</button>
-                </div>
-            </div>
-        </nav>
-
-        <main class="max-w-5xl mx-auto px-4 py-8">
-            
-            <!-- TAB 1: INPUT TAMU (AMPLOP UANG) -->
-            <div id="tabInputContent" class="space-y-6">
-                <div class="bg-blue-900/60 backdrop-blur-xl p-8 rounded-3xl shadow-2xl border border-blue-500/30 max-w-lg mx-auto">
-                    <h2 class="text-xl font-bold mb-1 text-white">Form Input Data Tamu</h2>
-                    <p class="text-xs text-blue-200 mb-6">Masukkan data tamu undangan beserta amplop uang.</p>
-                    
-                    <form id="guestForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
-                        <input type="hidden" id="editRowId" value="">
-                        <div>
-                            <label class="block text-xs font-medium text-blue-200 mb-1">Nama Lengkap Tamu</label>
-                            <input type="text" id="guestName" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-blue-950/85 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
+    <div id="dashboardSection" class="hidden min-h-screen flex flex-col justify-between">
+        <div>
+            <!-- Navbar Minimalis ala image_3a0d2e.jpg -->
+            <nav class="bg-[#111111]/90 backdrop-blur-md border-b border-[#262626] sticky top-0 z-40 no-print">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="font-display text-2xl tracking-wider text-white select-none">WT.</div>
+                        <div class="h-5 w-[1px] bg-zinc-800"></div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-xs tracking-wide text-white" id="displayUsername">Erza&Karin</span>
+                            <span id="connectionStatus" class="text-[10px] text-emerald-400 flex items-center gap-1 font-medium">● Tersinkron</span>
                         </div>
-                        <div>
-                            <label class="block text-xs font-medium text-blue-200 mb-1">Alamat / Asal Tamu</label>
-                            <input type="text" id="guestAddress" required placeholder="Contoh: Banyuwangi" class="w-full px-4 py-3 rounded-xl bg-blue-950/85 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-blue-200 mb-1">Nominal (Rupiah)</label>
-                            <input type="text" id="guestAmount" required oninput="formatRupiahInput(this)" placeholder="Contoh: 100.000" class="w-full px-4 py-3 rounded-xl bg-blue-950/85 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
-                        </div>
-                        <button type="submit" id="submitBtn" class="w-full py-3 rounded-xl bg-lime-400 text-blue-950 font-bold text-xs transition shadow-md hover:bg-lime-300">Simpan Data Tamu</button>
-                    </form>
-
-                    <div id="inlineNotification" class="mt-4 p-3 rounded-xl bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 text-xs text-center hidden transition-all duration-300">
-                        ✅ Data tamu berhasil disimpan!
+                    </div>
+                    <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+                        <button onclick="switchTab('input')" id="tabInputBtn" class="px-3 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition">Input Tamu</button>
+                        <button onclick="switchTab('data')" id="tabDataBtn" class="px-3 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition">Data Tamu</button>
+                        <button onclick="switchTab('giftInput')" id="tabGiftInputBtn" class="px-3 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition">Kado dari Tamu</button>
+                        <button onclick="switchTab('profil')" id="tabProfBtn" class="px-3 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition">Profil</button>
+                        <button onclick="logout()" class="ml-1 px-3 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 hover:text-rose-400 hover:border-rose-900/60 text-[11px] uppercase tracking-wider font-semibold transition" title="Keluar">Keluar</button>
                     </div>
                 </div>
-            </div>
+            </nav>
 
-            <!-- TAB 2: DATA BASE TAMU -->
-            <div id="tabDataContent" class="hidden space-y-6">
-                <div class="hidden print-title">
-                    <h1 class="text-xl font-bold">DAFTAR TAMU & AMPLOP PERNIKAHAN</h1>
-                    <p class="text-sm" id="printSubTitle"></p>
-                    <hr class="my-2">
-                </div>
-
-                <!-- WIDGET STATISTIK RINGKAS -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 no-print">
-                    <div class="bg-blue-900/40 border border-blue-500/30 p-4 rounded-2xl backdrop-blur-md">
-                        <span class="text-[11px] text-blue-300 font-medium">Total Terkumpul</span>
-                        <h3 id="statTotalNominal" class="text-lg font-extrabold text-lime-400 mt-0.5">Rp 0</h3>
+            <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+                
+                <!-- HERO HEADER RINGKAS ALA EDITORIAL -->
+                <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#242424] pb-6 no-print">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 mb-1">DIGITAL WEDDING RECEPTION LEDGER</p>
+                        <h1 class="font-display text-4xl sm:text-5xl uppercase text-white leading-none tracking-wide" id="heroCoupleTitle">WEDDING TRACKER</h1>
                     </div>
-                    <div class="bg-blue-900/40 border border-blue-500/30 p-4 rounded-2xl backdrop-blur-md">
-                        <span class="text-[11px] text-blue-300 font-medium">Total Tamu</span>
-                        <h3 id="statTotalTamu" class="text-lg font-extrabold text-white mt-0.5">0 Orang</h3>
-                    </div>
-                    <div class="bg-blue-900/40 border border-blue-500/30 p-4 rounded-2xl backdrop-blur-md">
-                        <span class="text-[11px] text-blue-300 font-medium">Nominal Terbesar</span>
-                        <h3 id="statMaxNominal" class="text-lg font-extrabold text-lime-400 mt-0.5">Rp 0</h3>
+                    <div class="flex items-center gap-2 text-xs text-zinc-400">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="syncIndicatorText">Penyimpanan lokal & cloud aktif</span>
                     </div>
                 </div>
 
-                <div class="bg-blue-900/60 backdrop-blur-xl p-6 rounded-3xl shadow-2xl border border-blue-500/30">
-                    <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
-                        <div>
-                            <h2 class="text-xl font-bold text-white">Database</h2>
-                            <p class="text-xs text-blue-200">Kelola dan pantau seluruh catatan.</p>
-                        </div>
-                        <div class="flex items-center gap-3 w-full md:w-auto">
-                            <input type="text" id="searchInput" oninput="filterData()" placeholder="Cari nama atau alamat..." class="w-full md:w-64 px-4 py-2 rounded-xl bg-blue-950/85 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
-                            <button onclick="printGuestData()" id="printBtn" class="px-4 py-2 rounded-xl bg-lime-400 text-blue-950 font-bold text-xs shadow-md transition flex items-center gap-1.5 whitespace-nowrap hover:bg-lime-300">
-                                🖨️ Cetak / PDF
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="border-b border-blue-800 text-blue-200 font-medium">
-                                    <th class="py-3 px-3 text-center w-12">No.</th>
-                                    <th class="py-3 px-4">Nama Tamu</th>
-                                    <th class="py-3 px-4">Alamat</th>
-                                    <th class="py-3 px-4">Nominal</th>
-                                    <th class="py-3 px-4 no-print">Waktu</th>
-                                    <th class="py-3 px-4 text-center no-print">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="guestTableBody" class="text-blue-100">
-                                <!-- Data injected via JS -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 3: KADO DARI TAMU (INPUT & DATABASE KADO) -->
-            <div id="tabGiftContent" class="hidden space-y-6">
-                <div class="bg-blue-900/60 backdrop-blur-xl p-8 rounded-3xl shadow-2xl border border-blue-500/30 max-w-lg mx-auto no-print">
-                    <h2 class="text-xl font-bold mb-1 text-white">Form Input Kado dari Tamu</h2>
-                    <p class="text-xs text-blue-200 mb-6">Masukkan data pemberi kado beserta deskripsi barang.</p>
-                    
-                    <form id="giftForm" onsubmit="handleGiftFormSubmit(event)" class="space-y-4">
-                        <input type="hidden" id="editGiftRowId" value="">
-                        <div>
-                            <label class="block text-xs font-medium text-blue-200 mb-1">Nama Lengkap Tamu</label>
-                            <input type="text" id="giftName" required placeholder="Contoh: Siti Aminah" class="w-full px-4 py-3 rounded-xl bg-blue-950/85 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-blue-200 mb-1">Alamat / Asal Tamu</label>
-                            <input type="text" id="giftAddress" required placeholder="Contoh: Jember" class="w-full px-4 py-3 rounded-xl bg-blue-950/85 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-blue-200 mb-1">Deskripsi Kado</label>
-                            <input type="text" id="giftDescription" required placeholder="Contoh: Set Peralatan Makan / Selimut" class="w-full px-4 py-3 rounded-xl bg-blue-950/85 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
-                        </div>
-                        <button type="submit" id="submitGiftBtn" class="w-full py-3 rounded-xl bg-lime-400 text-blue-950 font-bold text-xs transition shadow-md hover:bg-lime-300">Simpan Data Kado</button>
-                    </form>
-
-                    <div id="inlineGiftNotification" class="mt-4 p-3 rounded-xl bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 text-xs text-center hidden transition-all duration-300">
-                        ✅ Data kado berhasil disimpan!
-                    </div>
-                </div>
-
-                <!-- TABEL DATABASE KADO -->
-                <div class="bg-blue-900/60 backdrop-blur-xl p-6 rounded-3xl shadow-2xl border border-blue-500/30">
-                    <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
-                        <div>
-                            <h2 class="text-xl font-bold text-white">Database Kado Barang</h2>
-                            <p class="text-xs text-blue-200">Total Kado Diterima: <span id="totalGiftCount" class="font-extrabold text-lime-400 text-sm">0 Item</span></p>
-                        </div>
-                        <div class="flex items-center gap-3 w-full md:w-auto">
-                            <input type="text" id="searchGiftInput" oninput="filterGiftData()" placeholder="Cari nama, alamat, atau kado..." class="w-full md:w-64 px-4 py-2 rounded-xl bg-blue-950/85 border border-blue-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400 text-xs">
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="border-b border-blue-800 text-blue-200 font-medium">
-                                    <th class="py-3 px-3 text-center w-12">No.</th>
-                                    <th class="py-3 px-4">Nama Tamu</th>
-                                    <th class="py-3 px-4">Alamat</th>
-                                    <th class="py-3 px-4">Deskripsi Kado</th>
-                                    <th class="py-3 px-4 no-print">Waktu</th>
-                                    <th class="py-3 px-4 text-center no-print">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="giftTableBody" class="text-blue-100">
-                                <!-- Data injected via JS -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 4: EDIT PROFIL -->
-            <div id="tabProfContent" class="hidden space-y-6">
-                <div class="bg-blue-900/60 backdrop-blur-xl p-8 rounded-3xl shadow-2xl border border-blue-500/30 max-w-lg mx-auto">
-                    <h2 class="text-xl font-bold mb-1 text-white">Sunting Profil Pengguna</h2>
-                    <p class="text-xs text-blue-200 mb-6">Ubah data profil pernikahan Anda kapan saja.</p>
-                    
-                    <form onsubmit="handleSaveProfile(event)" class="space-y-4">
-                        <input type="hidden" id="profFotoUrlEdit" value="">
-                        <div class="grid grid-cols-2 gap-3">
+                <!-- TAB 1: INPUT TAMU (AMPLOP UANG) -->
+                <div id="tabInputContent" class="space-y-6">
+                    <div class="editorial-card p-6 sm:p-8 rounded-2xl max-w-xl mx-auto">
+                        <div class="flex items-center justify-between mb-6 border-b border-zinc-800 pb-4">
                             <div>
-                                <label class="block text-xs font-medium text-blue-200 mb-1">Nama Suami</label>
-                                <input type="text" id="profSuamiEdit" required class="w-full px-3 py-2 rounded-xl bg-blue-950 border border-blue-700 text-white text-xs">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">01 / ENTRI AMPLOP</span>
+                                <h2 class="text-lg font-bold text-white mt-0.5">Form Input Data Tamu</h2>
+                            </div>
+                            <span class="text-zinc-500 text-xl">✦</span>
+                        </div>
+                        
+                        <form id="guestForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <input type="hidden" id="editRowId" value="">
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nama Lengkap Tamu</label>
+                                <input type="text" id="guestName" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-lg editorial-input text-xs">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-blue-200 mb-1">Nama Istri</label>
-                                <input type="text" id="profIstriEdit" required class="w-full px-3 py-2 rounded-xl bg-blue-950 border border-blue-700 text-white text-xs">
+                                <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Alamat / Asal Tamu</label>
+                                <input type="text" id="guestAddress" required placeholder="Contoh: Banyuwangi" class="w-full px-4 py-3 rounded-lg editorial-input text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nominal Amplop (Rupiah)</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-bold text-zinc-500">Rp</span>
+                                    <input type="text" id="guestAmount" required oninput="formatRupiahInput(this)" placeholder="100.000" class="w-full pl-10 pr-4 py-3 rounded-lg editorial-input text-xs font-semibold text-white">
+                                </div>
+                            </div>
+                            <div class="pt-2 flex gap-2">
+                                <button type="button" id="cancelEditGuestBtn" onclick="resetForm()" class="hidden w-1/3 py-3 rounded-lg btn-editorial-secondary text-xs uppercase font-semibold">Batal</button>
+                                <button type="submit" id="submitBtn" class="w-full py-3 rounded-lg btn-editorial-primary text-xs uppercase">Simpan Data Tamu ↗</button>
+                            </div>
+                        </form>
+
+                        <div id="inlineNotification" class="mt-4 p-3 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 text-xs text-center hidden transition-all duration-300">
+                            ✓ Data tamu berhasil disimpan!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: DATA BASE TAMU -->
+                <div id="tabDataContent" class="hidden space-y-6">
+                    <!-- KOP CETAK PDF -->
+                    <div class="hidden print-title">
+                        <h1 class="text-xl font-bold uppercase tracking-wide">DAFTAR TAMU & AMPLOP PERNIKAHAN</h1>
+                        <p class="text-sm mt-1" id="printSubTitle"></p>
+                        <p class="text-xs text-gray-600 mt-0.5" id="printFilterSummary"></p>
+                    </div>
+
+                    <!-- STATS BAR ALA IMAGE_3A0D2E.JPG -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 editorial-card rounded-2xl divide-y md:divide-y-0 md:divide-x divide-[#2C2C2C] no-print">
+                        <div class="p-6 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-2">TOTAL TERKUMPUL</span>
+                            <h3 id="statTotalNominal" class="font-display text-3xl sm:text-4xl text-white tracking-wide">Rp 0</h3>
+                        </div>
+                        <div class="p-6 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-2">TOTAL KEHADIRAN TAMU</span>
+                            <h3 id="statTotalTamu" class="font-display text-3xl sm:text-4xl text-white tracking-wide">0 ORANG</h3>
+                        </div>
+                        <div class="p-6 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-2">NOMINAL TERBESAR</span>
+                            <h3 id="statMaxNominal" class="font-display text-3xl sm:text-4xl text-white tracking-wide">Rp 0</h3>
+                        </div>
+                    </div>
+
+                    <!-- TABEL DATABASE TAMU -->
+                    <div class="editorial-card p-6 rounded-2xl">
+                        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-5 no-print">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">DATABASE AMPLOP</span>
+                                <h2 class="text-lg font-bold text-white">Catatan Pemasukan Tamu</h2>
+                            </div>
+                            
+                            <!-- KONTROL MODE CETAK & ORIENTASI -->
+                            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                                <select id="printOrientationGuest" class="px-3 py-2 rounded-lg editorial-input text-xs cursor-pointer" title="Orientasi Kertas Cetak">
+                                    <option value="portrait">Kertas: Portrait</option>
+                                    <option value="landscape">Kertas: Landscape</option>
+                                </select>
+                                <button onclick="printSectionData('guest')" id="printBtn" class="px-4 py-2 rounded-lg btn-editorial-primary text-xs uppercase flex items-center gap-1.5 whitespace-nowrap">
+                                    <span>Cetak PDF</span>
+                                    <span>↗</span>
+                                </button>
                             </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-medium text-blue-200 mb-1">Alamat</label>
-                            <input type="text" id="profAlamatEdit" required class="w-full px-3 py-2 rounded-xl bg-blue-950 border border-blue-700 text-white text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-blue-200 mb-1">Tanggal Pernikahan 📅</label>
-                            <input type="date" id="profTanggalEdit" required class="w-full px-3 py-2 rounded-xl bg-blue-950 border border-blue-700 text-white text-xs cursor-pointer">
-                        </div>
-                        <div class="flex gap-3 pt-2">
-                            <button type="button" onclick="switchTab('input')" class="w-1/3 py-3 rounded-xl bg-blue-950 text-blue-200 font-medium text-xs hover:bg-blue-800 transition">Kembali</button>
-                            <button type="submit" id="saveProfEditBtn" class="w-2/3 py-3 rounded-xl bg-lime-400 text-blue-950 font-bold text-xs shadow-md transition hover:bg-lime-300">Perbarui Profil</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
 
-        </main>
+                        <!-- BAR PENCARIAN MULTI-KRITERIA & FILTER RENTANG NOMINAL -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5 pb-5 border-b border-[#262626] no-print">
+                            <div class="sm:col-span-5">
+                                <input type="text" id="searchInput" oninput="applyGuestFilters(true)" placeholder="Cari multi-kata (misal: Budi Banyuwangi)..." class="w-full px-3.5 py-2 rounded-lg editorial-input text-xs">
+                            </div>
+                            <div class="sm:col-span-4">
+                                <select id="nominalRangeFilter" onchange="applyGuestFilters(true)" class="w-full px-3.5 py-2 rounded-lg editorial-input text-xs cursor-pointer">
+                                    <option value="all">Semua Rentang Nominal</option>
+                                    <option value="under100">&lt; Rp 100.000</option>
+                                    <option value="100to500">Rp 100.000 – Rp 500.000</option>
+                                    <option value="above500">&gt; Rp 500.000</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-3 flex gap-2">
+                                <select id="guestPageSize" onchange="changeGuestPageSize()" class="w-2/3 px-3 py-2 rounded-lg editorial-input text-xs cursor-pointer" title="Baris per halaman">
+                                    <option value="15">15 / hal</option>
+                                    <option value="30">30 / hal</option>
+                                    <option value="50">50 / hal</option>
+                                    <option value="100">100 / hal</option>
+                                    <option value="all">Semua</option>
+                                </select>
+                                <button onclick="resetGuestFilters()" class="w-1/3 px-2.5 py-2 rounded-lg btn-editorial-secondary text-xs font-medium" title="Reset Filter">Reset</button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-[#2C2C2C] text-[10px] uppercase tracking-wider text-zinc-400">
+                                        <th class="py-3.5 px-3 text-center w-12">No.</th>
+                                        <th class="py-3.5 px-4">Nama Tamu</th>
+                                        <th class="py-3.5 px-4">Alamat</th>
+                                        <th class="py-3.5 px-4">Nominal</th>
+                                        <th class="py-3.5 px-4 no-print">Waktu</th>
+                                        <th class="py-3.5 px-4 text-center no-print print-hide-col">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="guestTableBody" class="divide-y divide-[#222222] text-zinc-200">
+                                    <!-- Data injected via DocumentFragment -->
+                                </tbody>
+                                <!-- RINGKASAN TOTAL DI BAWAH TABEL (MUNCUL SAAT TAMPIL & CETAK PDF) -->
+                                <tfoot>
+                                    <tr class="border-t-2 border-[#333333] bg-[#161616] font-bold text-white">
+                                        <td colspan="3" class="py-3.5 px-4 text-right uppercase text-[11px] tracking-wider text-zinc-300">
+                                            Total Keseluruhan (<span id="tableGuestFilteredCount">0</span> Tamu):
+                                        </td>
+                                        <td id="tableGuestTotalFooter" class="py-3.5 px-4 text-sm font-extrabold text-white">
+                                            Rp 0
+                                        </td>
+                                        <td colspan="2" class="no-print print-hide-col"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <!-- KONTROL PAGINATION TAMU -->
+                        <div id="guestPaginationControls" class="mt-4 pt-4 border-t border-[#242424] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400 no-print">
+                            <span id="guestPageInfo">Menampilkan 0–0 dari 0 data</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="changeGuestPage(-1)" id="guestPrevBtn" class="px-3 py-1.5 rounded-lg btn-editorial-secondary disabled:opacity-40 disabled:pointer-events-none">← Sebelumnya</button>
+                                <span id="guestPageBadge" class="px-3 py-1.5 rounded-lg bg-[#121212] border border-[#2C2C2C] text-zinc-200 font-semibold">Hal 1 / 1</span>
+                                <button onclick="changeGuestPage(1)" id="guestNextBtn" class="px-3 py-1.5 rounded-lg btn-editorial-secondary disabled:opacity-40 disabled:pointer-events-none">Berikutnya →</button>
+                            </div>
+                        </div>
+
+                        <div class="hidden print-footer-note">
+                            <span>Dicetak dari Wedding Guest & Gift Tracker</span>
+                            <span id="printTimestampGuest"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: KADO DARI TAMU (INPUT & DATABASE KADO + ESTIMASI HARGA) -->
+                <div id="tabGiftContent" class="hidden space-y-6">
+                    <!-- KOP CETAK PDF KADO -->
+                    <div class="hidden print-title">
+                        <h1 class="text-xl font-bold uppercase tracking-wide">DAFTAR KADO BARANG & ESTIMASI NILAI</h1>
+                        <p class="text-sm mt-1" id="printGiftSubTitle"></p>
+                    </div>
+
+                    <!-- STATS BAR KADO -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 editorial-card rounded-2xl divide-y md:divide-y-0 md:divide-x divide-[#2C2C2C] no-print">
+                        <div class="p-5 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-1.5">TOTAL KADO DITERIMA</span>
+                            <h3 id="totalGiftCount" class="font-display text-3xl text-white tracking-wide">0 ITEM</h3>
+                        </div>
+                        <div class="p-5 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 block mb-1.5">TOTAL ESTIMASI NILAI KADO</span>
+                            <h3 id="totalGiftEstimate" class="font-display text-3xl text-white tracking-wide">Rp 0</h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- FORM INPUT KADO -->
+                        <div class="lg:col-span-4 editorial-card p-6 rounded-2xl no-print">
+                            <div class="mb-5 border-b border-zinc-800 pb-3">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">02 / ENTRI KADO BARANG</span>
+                                <h2 class="text-lg font-bold text-white mt-0.5">Form Input Kado Tamu</h2>
+                            </div>
+                            
+                            <form id="giftForm" onsubmit="handleGiftFormSubmit(event)" class="space-y-4">
+                                <input type="hidden" id="editGiftRowId" value="">
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nama Lengkap Tamu</label>
+                                    <input type="text" id="giftName" required placeholder="Contoh: Siti Aminah" class="w-full px-4 py-2.5 rounded-lg editorial-input text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Alamat / Asal Tamu</label>
+                                    <input type="text" id="giftAddress" required placeholder="Contoh: Jember" class="w-full px-4 py-2.5 rounded-lg editorial-input text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Deskripsi Kado</label>
+                                    <input type="text" id="giftDescription" required placeholder="Contoh: Set Peralatan Makan / Sprei" class="w-full px-4 py-2.5 rounded-lg editorial-input text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Estimasi Harga (Rupiah)</label>
+                                    <div class="relative">
+                                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-bold text-zinc-500">Rp</span>
+                                        <input type="text" id="giftEstimatePrice" required oninput="formatRupiahInput(this)" placeholder="250.000" class="w-full pl-10 pr-4 py-2.5 rounded-lg editorial-input text-xs font-semibold text-white">
+                                    </div>
+                                </div>
+                                <div class="pt-1 flex gap-2">
+                                    <button type="button" id="cancelEditGiftBtn" onclick="resetGiftForm()" class="hidden w-1/3 py-3 rounded-lg btn-editorial-secondary text-xs uppercase font-semibold">Batal</button>
+                                    <button type="submit" id="submitGiftBtn" class="w-full py-3 rounded-lg btn-editorial-primary text-xs uppercase">Simpan Data Kado ↗</button>
+                                </div>
+                            </form>
+
+                            <div id="inlineGiftNotification" class="mt-4 p-3 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 text-xs text-center hidden transition-all duration-300">
+                                ✓ Data kado berhasil disimpan!
+                            </div>
+                        </div>
+
+                        <!-- TABEL DATABASE KADO -->
+                        <div class="lg:col-span-8 editorial-card p-6 rounded-2xl">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 no-print">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">INVENTARIS KADO</span>
+                                    <h2 class="text-lg font-bold text-white">Database Kado Barang</h2>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <select id="printOrientationGift" class="px-2.5 py-2 rounded-lg editorial-input text-xs cursor-pointer" title="Orientasi Kertas Cetak">
+                                        <option value="portrait">Portrait</option>
+                                        <option value="landscape">Landscape</option>
+                                    </select>
+                                    <button onclick="printSectionData('gift')" class="px-3.5 py-2 rounded-lg btn-editorial-primary text-xs uppercase whitespace-nowrap">Cetak PDF ↗</button>
+                                </div>
+                            </div>
+
+                            <!-- FILTER MULTI-KRITERIA & RENTANG HARGA KADO -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4 pb-4 border-b border-[#262626] no-print">
+                                <div class="sm:col-span-5">
+                                    <input type="text" id="searchGiftInput" oninput="applyGiftFilters(true)" placeholder="Cari nama, alamat, atau jenis kado..." class="w-full px-3.5 py-2 rounded-lg editorial-input text-xs">
+                                </div>
+                                <div class="sm:col-span-4">
+                                    <select id="giftPriceRangeFilter" onchange="applyGiftFilters(true)" class="w-full px-3.5 py-2 rounded-lg editorial-input text-xs cursor-pointer">
+                                        <option value="all">Semua Estimasi Harga</option>
+                                        <option value="under100">&lt; Rp 100.000</option>
+                                        <option value="100to500">Rp 100.000 – Rp 500.000</option>
+                                        <option value="above500">&gt; Rp 500.000</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-3 flex gap-1.5">
+                                    <select id="giftPageSize" onchange="changeGiftPageSize()" class="w-2/3 px-2.5 py-2 rounded-lg editorial-input text-xs cursor-pointer">
+                                        <option value="15">15 / hal</option>
+                                        <option value="30">30 / hal</option>
+                                        <option value="50">50 / hal</option>
+                                        <option value="all">Semua</option>
+                                    </select>
+                                    <button onclick="resetGiftFilters()" class="w-1/3 px-2 py-2 rounded-lg btn-editorial-secondary text-xs font-medium">Reset</button>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead>
+                                        <tr class="border-b border-[#2C2C2C] text-[10px] uppercase tracking-wider text-zinc-400">
+                                            <th class="py-3 px-2 text-center w-10">No.</th>
+                                            <th class="py-3 px-3">Nama Tamu</th>
+                                            <th class="py-3 px-3">Alamat</th>
+                                            <th class="py-3 px-3">Deskripsi Kado</th>
+                                            <th class="py-3 px-3">Estimasi Harga</th>
+                                            <th class="py-3 px-3 text-center no-print print-hide-col">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="giftTableBody" class="divide-y divide-[#222222] text-zinc-200">
+                                        <!-- Data injected via DocumentFragment -->
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="border-t-2 border-[#333333] bg-[#161616] font-bold text-white">
+                                            <td colspan="4" class="py-3 px-3 text-right uppercase text-[11px] tracking-wider text-zinc-300">
+                                                Total Estimasi (<span id="tableGiftFilteredCount">0</span> Item):
+                                            </td>
+                                            <td id="tableGiftTotalFooter" class="py-3 px-3 text-sm font-extrabold text-white">
+                                                Rp 0
+                                            </td>
+                                            <td class="no-print print-hide-col"></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+                            <!-- KONTROL PAGINATION KADO -->
+                            <div id="giftPaginationControls" class="mt-4 pt-4 border-t border-[#242424] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400 no-print">
+                                <span id="giftPageInfo">Menampilkan 0–0 dari 0 item</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="changeGiftPage(-1)" id="giftPrevBtn" class="px-3 py-1.5 rounded-lg btn-editorial-secondary disabled:opacity-40 disabled:pointer-events-none">← Sebelumnya</button>
+                                    <span id="giftPageBadge" class="px-3 py-1.5 rounded-lg bg-[#121212] border border-[#2C2C2C] text-zinc-200 font-semibold">Hal 1 / 1</span>
+                                    <button onclick="changeGiftPage(1)" id="giftNextBtn" class="px-3 py-1.5 rounded-lg btn-editorial-secondary disabled:opacity-40 disabled:pointer-events-none">Berikutnya →</button>
+                                </div>
+                            </div>
+
+                            <div class="hidden print-footer-note">
+                                <span>Dicetak dari Wedding Guest & Gift Tracker</span>
+                                <span id="printTimestampGift"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: EDIT PROFIL -->
+                <div id="tabProfContent" class="hidden space-y-6">
+                    <div class="editorial-card p-6 sm:p-8 rounded-2xl max-w-xl mx-auto">
+                        <div class="mb-6 border-b border-zinc-800 pb-4">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">03 / PENGATURAN AKUN</span>
+                            <h2 class="text-lg font-bold text-white mt-0.5">Sunting Profil Pengguna</h2>
+                        </div>
+                        
+                        <form onsubmit="handleSaveProfile(event)" class="space-y-4">
+                            <input type="hidden" id="profFotoUrlEdit" value="">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nama Suami</label>
+                                    <input type="text" id="profSuamiEdit" required class="w-full px-3.5 py-2.5 rounded-lg editorial-input text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Nama Istri</label>
+                                    <input type="text" id="profIstriEdit" required class="w-full px-3.5 py-2.5 rounded-lg editorial-input text-xs">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Alamat</label>
+                                <input type="text" id="profAlamatEdit" required class="w-full px-3.5 py-2.5 rounded-lg editorial-input text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider font-semibold text-zinc-400 mb-1.5">Tanggal Pernikahan</label>
+                                <input type="date" id="profTanggalEdit" required class="w-full px-3.5 py-2.5 rounded-lg editorial-input text-xs cursor-pointer">
+                            </div>
+                            <div class="flex gap-3 pt-2">
+                                <button type="button" onclick="switchTab('input')" class="w-1/3 py-3 rounded-lg btn-editorial-secondary text-xs uppercase font-semibold">Kembali</button>
+                                <button type="submit" id="saveProfEditBtn" class="w-2/3 py-3 rounded-lg btn-editorial-primary text-xs uppercase">Perbarui Profil ↗</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- FOOTER BANNER ALA IMAGE_3A0D2E.JPG -->
+        <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 pt-4 no-print">
+            <div class="metallic-banner rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-display text-2xl sm:text-3xl uppercase text-white tracking-wide">REKAPITULASI AKURAT & REAL-TIME ✦</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Data tersimpan otomatis di penyimpanan lokal browser dan tersinkron ke Google Sheets.</p>
+                </div>
+                <button onclick="switchTab('data')" class="px-5 py-2.5 rounded-lg btn-editorial-primary text-xs uppercase whitespace-nowrap">
+                    Lihat Rekap Data ↗
+                </button>
+            </div>
+        </footer>
     </div>
 
-    <!-- LOGIKA JAVASCRIPT APP -->
+    <!-- LOGIKA JAVASCRIPT APP (OPTIMIZED PAGINATION + FRAGMENT RENDER + MULTI-FILTER + PRINT) -->
     <script>
-        let currentUser = localStorage.getItem("wedding_user") || "";
-        let currentTheme = localStorage.getItem("wedding_theme") || "baseblue";
+        const STORAGE_KEYS = {
+            USER: "wt_session_user_v2",
+            ACTIVE_TAB: "wt_active_tab_v2",
+            GUESTS: (u) => `wt_guests_${u}_v2`,
+            GIFTS: (u) => `wt_gifts_${u}_v2`,
+            PROFILE: (u) => `wt_profile_${u}_v2`
+        };
+
+        let currentUser = localStorage.getItem(STORAGE_KEYS.USER) || "";
         let guestDataList = [];
         let giftDataList = [];
+        let filteredGuestList = [];
+        let filteredGiftList = [];
+
+        // State Pagination
+        let guestPage = 1;
+        let guestLimit = 15;
+        let giftPage = 1;
+        let giftLimit = 15;
+        let isPrintingAll = false;
+
         let pendingDeleteId = null;
-        let pendingDeleteType = 'guest'; // 'guest' atau 'gift'
+        let pendingDeleteType = 'guest';
         let cachedFormPayload = null;
 
-        const themes = {
-            baseblue: { bg: "bg-[#0052FF]", primary: "bg-lime-400 text-blue-950 hover:bg-lime-300", navBg: "bg-blue-950/80" },
-            sage: { bg: "bg-emerald-950", primary: "bg-emerald-600 text-white hover:bg-emerald-700", navBg: "bg-stone-900/80" },
-            terracotta: { bg: "bg-amber-950", primary: "bg-amber-600 text-white hover:bg-amber-700", navBg: "bg-stone-900/80" },
-            charcoal: { bg: "bg-stone-950", primary: "bg-stone-700 text-white hover:bg-stone-600", navBg: "bg-stone-900/80" }
-        };
+        function parseNominalClean(val) {
+            if (typeof val === 'number') return isNaN(val) ? 0 : val;
+            if (!val) return 0;
+            const cleaned = String(val).replace(/[^0-9]/g, '');
+            return cleaned ? parseInt(cleaned, 10) : 0;
+        }
 
-        window.onload = function() {
-            setTheme(currentTheme);
+        function formatDisplayTime(rawTime) {
+            if (!rawTime) return "-";
+            try {
+                const d = new Date(rawTime);
+                if (!isNaN(d.getTime())) {
+                    return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+                }
+            } catch (e) {}
+            return String(rawTime);
+        }
+
+        function saveLocalCache() {
+            if (!currentUser) return;
+            try {
+                localStorage.setItem(STORAGE_KEYS.GUESTS(currentUser), JSON.stringify(guestDataList));
+                localStorage.setItem(STORAGE_KEYS.GIFTS(currentUser), JSON.stringify(giftDataList));
+            } catch (e) {
+                console.warn("Gagal menyimpan cache lokal:", e);
+            }
+        }
+
+        function loadLocalCache() {
+            if (!currentUser) return;
+            try {
+                const savedGuests = localStorage.getItem(STORAGE_KEYS.GUESTS(currentUser));
+                const savedGifts = localStorage.getItem(STORAGE_KEYS.GIFTS(currentUser));
+                const savedProfile = localStorage.getItem(STORAGE_KEYS.PROFILE(currentUser));
+
+                if (savedGuests) guestDataList = JSON.parse(savedGuests);
+                if (savedGifts) giftDataList = JSON.parse(savedGifts);
+                if (savedProfile) applyProfileToUI(JSON.parse(savedProfile));
+            } catch (e) {
+                console.warn("Cache lokal korup, akan dimuat ulang dari server.");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
             setupNetworkListener();
             if (currentUser) {
-                checkUserStatusAndLoad();
+                loadLocalCache();
+                showDashboard(true);
+                syncAllFromServerInBackground();
             }
-        };
+        });
 
         function setupNetworkListener() {
             const statusEl = document.getElementById("connectionStatus");
             function updateOnlineStatus() {
                 if (navigator.onLine) {
-                    statusEl.textContent = "● Online";
-                    statusEl.className = "text-[9px] text-emerald-400 flex items-center gap-1 font-medium";
+                    statusEl.textContent = "● Online & Tersinkron";
+                    statusEl.className = "text-[10px] text-emerald-400 flex items-center gap-1 font-medium";
                 } else {
-                    statusEl.textContent = "○ Offline";
-                    statusEl.className = "text-[9px] text-amber-400 flex items-center gap-1 font-medium";
+                    statusEl.textContent = "○ Mode Offline (Lokal)";
+                    statusEl.className = "text-[10px] text-amber-400 flex items-center gap-1 font-medium";
                 }
             }
             window.addEventListener('online', updateOnlineStatus);
@@ -450,42 +811,15 @@
         }
 
         function formatRupiahInput(input) {
-            let angka = input.value.replace(/[^,\d]/g, '').toString();
-            let split = angka.split(',');
-            let sisa = split[0].length % 3;
-            let rupiah = split[0].substr(0, sisa);
-            let ribuan = split[0].substr(sisa).match(/\d{3}/gi);
-
-            if (ribuan) {
-                let separator = sisa ? '.' : '';
-                rupiah += separator + ribuan.join('.');
+            let angka = input.value.replace(/[^0-9]/g, '');
+            if (!angka) {
+                input.value = "";
+                return;
             }
-            input.value = split[1] !== undefined ? rupiah + ',' + split[1] : rupiah;
+            input.value = parseInt(angka, 10).toLocaleString('id-ID');
         }
 
-        function toggleThemePalette() {
-            document.getElementById("themePalette").classList.toggle("hidden");
-        }
-
-        function setTheme(tName) {
-            currentTheme = tName;
-            localStorage.setItem("wedding_theme", tName);
-            const t = themes[tName];
-            
-            document.getElementById("mainBody").className = `min-h-screen text-white transition-colors duration-500 ${t.bg} bg-grid-pattern`;
-            document.getElementById("loginBtn").className = `w-full py-3 rounded-xl font-bold text-xs shadow-md transition ${t.primary}`;
-            document.getElementById("regBtn").className = `w-full py-3 rounded-xl font-bold text-xs shadow-md transition ${t.primary}`;
-            document.getElementById("submitBtn").className = `w-full py-3 rounded-xl font-bold text-xs transition shadow-md ${t.primary}`;
-            document.getElementById("submitGiftBtn").className = `w-full py-3 rounded-xl font-bold text-xs transition shadow-md ${t.primary}`;
-            document.getElementById("saveProfBtn").className = `w-full py-3 rounded-xl font-bold text-xs transition shadow-md ${t.primary}`;
-            document.getElementById("saveProfEditBtn").className = `w-full py-3 rounded-xl font-bold text-xs transition shadow-md ${t.primary}`;
-            document.getElementById("popupBtn").className = `w-full py-2.5 rounded-xl text-xs font-bold shadow transition ${t.primary}`;
-            document.getElementById("printBtn").className = `px-4 py-2 rounded-xl font-bold text-xs shadow-md transition flex items-center gap-1.5 whitespace-nowrap ${t.primary}`;
-            
-            updateTabUI();
-        }
-
-        function showPopup(msg, title = "Pemberitahuan", icon = "ℹ️") {
+        function showPopup(msg, title = "Pemberitahuan", icon = "✦") {
             document.getElementById("popupTitle").textContent = title;
             document.getElementById("popupMessage").textContent = msg;
             document.getElementById("popupIcon").textContent = icon;
@@ -499,23 +833,16 @@
         function showInlineNotification(message, isSuccess = true, isGift = false) {
             const notif = document.getElementById(isGift ? "inlineGiftNotification" : "inlineNotification");
             notif.textContent = message;
-            if (isSuccess) {
-                notif.className = "mt-4 p-3 rounded-xl bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 text-xs text-center transition-all duration-300";
-            } else {
-                notif.className = "mt-4 p-3 rounded-xl bg-rose-900/60 border border-rose-500/40 text-rose-300 text-xs text-center transition-all duration-300";
-            }
+            notif.className = isSuccess 
+                ? "mt-4 p-3 rounded-lg bg-emerald-950/70 border border-emerald-700/50 text-emerald-300 text-xs text-center transition-all duration-300"
+                : "mt-4 p-3 rounded-lg bg-rose-950/70 border border-rose-700/50 text-rose-300 text-xs text-center transition-all duration-300";
             notif.classList.remove("hidden");
             setTimeout(() => { notif.classList.add("hidden"); }, 3000);
         }
 
         function toggleAuthMode(mode) {
-            if (mode === 'register') {
-                document.getElementById("loginBox").classList.add("hidden");
-                document.getElementById("registerBox").classList.remove("hidden");
-            } else {
-                document.getElementById("registerBox").classList.add("hidden");
-                document.getElementById("loginBox").classList.remove("hidden");
-            }
+            document.getElementById("loginBox").classList.toggle("hidden", mode === 'register');
+            document.getElementById("registerBox").classList.toggle("hidden", mode !== 'register');
         }
 
         function validateUsernameFormat(username) {
@@ -532,7 +859,10 @@
                 return;
             }
 
-            document.getElementById("loginBtn").textContent = "Memproses...";
+            const btn = document.getElementById("loginBtn");
+            btn.innerHTML = "<span>Memproses...</span>";
+            btn.disabled = true;
+
             try {
                 const res = await fetch(WEB_APP_URL, {
                     method: "POST",
@@ -542,19 +872,23 @@
                 
                 if (json.status === "success") {
                     currentUser = json.username;
-                    localStorage.setItem("wedding_user", currentUser);
+                    localStorage.setItem(STORAGE_KEYS.USER, currentUser);
+                    loadLocalCache();
                     if (!json.isProfileComplete) {
+                        document.getElementById("authSection").classList.add("hidden");
                         document.getElementById("profileModal").classList.remove("hidden");
                     } else {
-                        showDashboard();
+                        showDashboard(false);
+                        syncAllFromServerInBackground();
                     }
                 } else {
-                    showPopup(json.message, "Gagal Masuk", "❌");
+                    showPopup(json.message, "Gagal Masuk", "✕");
                 }
             } catch (err) {
-                showPopup("Terjadi kesalahan koneksi ke server.", "Kesalahan", "❌");
+                showPopup("Terjadi kesalahan koneksi ke server.", "Kesalahan", "✕");
             } finally {
-                document.getElementById("loginBtn").textContent = "Masuk ke Dashboard";
+                btn.innerHTML = "<span>Masuk ke Dashboard</span><span>↗</span>";
+                btn.disabled = false;
             }
         }
 
@@ -563,7 +897,7 @@
             const pass = document.getElementById("regPassword").value.trim();
 
             if (!validateUsernameFormat(user)) {
-                showPopup("Format username wajib tanpa spasi dan berawalan huruf kapital (Contoh : Rahman&Neyla)", "Format Salah", "⚠️");
+                showPopup("Format username wajib tanpa spasi dan diawali huruf kapital (Contoh: Erza&Karin)", "Format Salah", "⚠️");
                 return;
             }
             if (!pass) {
@@ -571,7 +905,10 @@
                 return;
             }
 
-            document.getElementById("regBtn").textContent = "Mendaftarkan...";
+            const btn = document.getElementById("regBtn");
+            btn.textContent = "Mendaftarkan...";
+            btn.disabled = true;
+
             try {
                 const res = await fetch(WEB_APP_URL, {
                     method: "POST",
@@ -581,22 +918,23 @@
 
                 if (json.status === "success") {
                     currentUser = json.username;
-                    localStorage.setItem("wedding_user", currentUser);
+                    localStorage.setItem(STORAGE_KEYS.USER, currentUser);
                     document.getElementById("authSection").classList.add("hidden");
                     document.getElementById("profileModal").classList.remove("hidden");
                 } else {
-                    showPopup(json.message, "Gagal Mendaftar", "❌");
+                    showPopup(json.message, "Gagal Mendaftar", "✕");
                 }
             } catch (err) {
-                showPopup("Terjadi kesalahan koneksi.", "Kesalahan", "❌");
+                showPopup("Terjadi kesalahan koneksi.", "Kesalahan", "✕");
             } finally {
-                document.getElementById("regBtn").textContent = "Daftar Akun";
+                btn.textContent = "Daftar Akun ↗";
+                btn.disabled = false;
             }
         }
 
         async function handleSaveProfile(e) {
             e.preventDefault();
-            const isEditMode = !document.getElementById("profileModal").classList.contains("hidden") ? false : true;
+            const isEditMode = document.getElementById("profileModal").classList.contains("hidden");
 
             const namaSuami = isEditMode ? document.getElementById("profSuamiEdit").value : document.getElementById("profSuami").value;
             const namaIstri = isEditMode ? document.getElementById("profIstriEdit").value : document.getElementById("profIstri").value;
@@ -605,11 +943,16 @@
 
             const btn = isEditMode ? document.getElementById("saveProfEditBtn") : document.getElementById("saveProfBtn");
             btn.textContent = "Menyimpan...";
+            btn.disabled = true;
+
+            const profileObj = { namaSuami, namaIstri, alamat, tanggalNikah, fotoUrl: "", isProfileComplete: true };
+            localStorage.setItem(STORAGE_KEYS.PROFILE(currentUser), JSON.stringify(profileObj));
+            applyProfileToUI(profileObj);
 
             const payload = {
                 action: "saveProfile",
                 user: currentUser,
-                profile: { namaSuami, namaIstri, alamat, tanggalNikah, fotoUrl: "" }
+                profile: profileObj
             };
 
             try {
@@ -621,114 +964,135 @@
 
                 if (json.status === "success") {
                     document.getElementById("profileModal").classList.add("hidden");
-                    showPopup("Profil berhasil diperbarui!", "Berhasil", "✅");
-                    showDashboard();
+                    showPopup("Profil berhasil diperbarui!", "Berhasil", "✓");
+                    showDashboard(true);
                 } else {
-                    showPopup(json.message, "Gagal", "❌");
+                    showPopup(json.message, "Gagal", "✕");
                 }
             } catch (err) {
-                showPopup("Gagal menyimpan profil.", "Kesalahan", "❌");
+                document.getElementById("profileModal").classList.add("hidden");
+                showPopup("Profil tersimpan secara lokal.", "Tersimpan", "✓");
+                showDashboard(true);
             } finally {
-                btn.textContent = isEditMode ? "Perbarui Profil" : "Simpan Profil Saya";
+                btn.textContent = isEditMode ? "Perbarui Profil ↗" : "Simpan Profil Saya ↗";
+                btn.disabled = false;
             }
         }
 
-        async function checkUserStatusAndLoad() {
+        function applyProfileToUI(p) {
+            if (!p) return;
+            document.getElementById("profSuamiEdit").value = p.namaSuami || "";
+            document.getElementById("profIstriEdit").value = p.namaIstri || "";
+            document.getElementById("profAlamatEdit").value = p.alamat || "";
+            if (p.tanggalNikah) {
+                document.getElementById("profTanggalEdit").value = p.tanggalNikah.toString().split('T')[0];
+            }
+            if (p.namaSuami && p.namaIstri) {
+                document.getElementById("heroCoupleTitle").textContent = `${p.namaSuami} & ${p.namaIstri}`;
+            }
+            const subText = `Pasangan: ${p.namaSuami || ''} & ${p.namaIstri || ''} | Lokasi: ${p.alamat || '-'}`;
+            document.getElementById("printSubTitle").textContent = subText;
+            document.getElementById("printGiftSubTitle").textContent = subText;
+        }
+
+        async function syncAllFromServerInBackground() {
+            if (!currentUser || !navigator.onLine) return;
+            const indicator = document.getElementById("syncIndicatorText");
+            indicator.textContent = "Menyinkronkan data terbaru...";
+
             try {
-                const res = await fetch(`${WEB_APP_URL}?action=getProfile&user=${encodeURIComponent(currentUser)}`);
-                const json = await res.json();
-                if (json.status === "success") {
-                    if (!json.profile.isProfileComplete) {
-                        document.getElementById("authSection").classList.add("hidden");
+                const [profRes, guestRes, giftRes] = await Promise.allSettled([
+                    fetch(`${WEB_APP_URL}?action=getProfile&user=${encodeURIComponent(currentUser)}`).then(r => r.json()),
+                    fetch(`${WEB_APP_URL}?action=getData&user=${encodeURIComponent(currentUser)}`).then(r => r.json()),
+                    fetch(`${WEB_APP_URL}?action=getGiftData&user=${encodeURIComponent(currentUser)}`).then(r => r.json())
+                ]);
+
+                if (profRes.status === "fulfilled" && profRes.value.status === "success") {
+                    const p = profRes.value.profile;
+                    if (!p.isProfileComplete) {
                         document.getElementById("profileModal").classList.remove("hidden");
                     } else {
-                        showDashboard();
+                        localStorage.setItem(STORAGE_KEYS.PROFILE(currentUser), JSON.stringify(p));
+                        applyProfileToUI(p);
                     }
-                } else {
-                    logout();
                 }
+
+                if (guestRes.status === "fulfilled" && guestRes.value.status === "success") {
+                    guestDataList = guestRes.value.data || [];
+                    updateStatistics(guestDataList);
+                    applyGuestFilters(false);
+                }
+
+                if (giftRes.status === "fulfilled" && giftRes.value.status === "success") {
+                    giftDataList = giftRes.value.data || [];
+                    updateGiftStatistics(giftDataList);
+                    applyGiftFilters(false);
+                }
+
+                saveLocalCache();
+                indicator.textContent = "Tersinkron dengan Cloud";
             } catch (err) {
-                showDashboard();
+                indicator.textContent = "Menggunakan data lokal tersimpan";
             }
         }
 
-        function showDashboard() {
+        function showDashboard(restoreLastTab = true) {
             document.getElementById("authSection").classList.add("hidden");
             document.getElementById("dashboardSection").classList.remove("hidden");
             document.getElementById("displayUsername").textContent = currentUser;
-            loadUserProfileData();
-            switchTab('input');
-        }
 
-        async function loadUserProfileData() {
-            try {
-                const res = await fetch(`${WEB_APP_URL}?action=getProfile&user=${encodeURIComponent(currentUser)}`);
-                const json = await res.json();
-                if (json.status === "success") {
-                    const p = json.profile;
+            updateStatistics(guestDataList);
+            applyGuestFilters(true);
+            updateGiftStatistics(giftDataList);
+            applyGiftFilters(true);
 
-                    document.getElementById("profSuamiEdit").value = p.namaSuami || "";
-                    document.getElementById("profIstriEdit").value = p.namaIstri || "";
-                    document.getElementById("profAlamatEdit").value = p.alamat || "";
-                    
-                    if (p.tanggalNikah) {
-                        let cleanDate = p.tanggalNikah.toString().split('T')[0];
-                        document.getElementById("profTanggalEdit").value = cleanDate;
-                    }
-                    document.getElementById("printSubTitle").textContent = `Pasangan: ${p.namaSuami || ''} & ${p.namaIstri || ''} (${currentUser})`;
-                }
-            } catch (err) {
-                console.error("Gagal muat profil", err);
-            }
+            const lastTab = restoreLastTab ? (localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB) || 'input') : 'input';
+            switchTab(lastTab, false);
         }
 
         function logout() {
-            localStorage.removeItem("wedding_user");
+            localStorage.removeItem(STORAGE_KEYS.USER);
+            localStorage.removeItem(STORAGE_KEYS.ACTIVE_TAB);
             currentUser = "";
+            guestDataList = [];
+            giftDataList = [];
             document.getElementById("dashboardSection").classList.add("hidden");
             document.getElementById("profileModal").classList.add("hidden");
             document.getElementById("authSection").classList.remove("hidden");
             toggleAuthMode('login');
         }
 
-        function switchTab(tab) {
-            const t = themes[currentTheme];
-            const btnInput = document.getElementById("tabInputBtn");
-            const btnData = document.getElementById("tabDataBtn");
-            const btnGiftInput = document.getElementById("tabGiftInputBtn");
-            const btnProf = document.getElementById("tabProfBtn");
-            
-            const divInput = document.getElementById("tabInputContent");
-            const divData = document.getElementById("tabDataContent");
-            const divGift = document.getElementById("tabGiftContent");
-            const divProf = document.getElementById("tabProfContent");
+        function switchTab(tab, triggerFetch = true) {
+            localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, tab);
 
-            [divInput, divData, divGift, divProf].forEach(d => d.classList.add("hidden"));
-            [btnInput, btnData, btnGiftInput, btnProf].forEach(b => b.className = "px-3 py-1.5 rounded-xl text-xs font-medium transition text-blue-200 hover:bg-blue-900");
+            const tabs = {
+                input: { btn: "tabInputBtn", div: "tabInputContent" },
+                data: { btn: "tabDataBtn", div: "tabDataContent" },
+                giftInput: { btn: "tabGiftInputBtn", div: "tabGiftContent" },
+                profil: { btn: "tabProfBtn", div: "tabProfContent" }
+            };
 
-            if (tab === 'input') {
-                divInput.classList.remove("hidden");
-                btnInput.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${t.primary}`;
-            } else if (tab === 'data') {
-                divData.classList.remove("hidden");
-                btnData.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${t.primary}`;
-                fetchGuestData();
+            Object.keys(tabs).forEach(key => {
+                const btn = document.getElementById(tabs[key].btn);
+                const div = document.getElementById(tabs[key].div);
+                if (key === tab) {
+                    div.classList.remove("hidden");
+                    btn.className = "px-3 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-bold transition bg-[#E5E5E5] text-[#111111]";
+                } else {
+                    div.classList.add("hidden");
+                    btn.className = "px-3 py-1.5 rounded-lg text-[11px] uppercase tracking-wider font-semibold transition text-zinc-400 hover:text-white hover:bg-[#1E1E1E]";
+                }
+            });
+
+            if (tab === 'data') {
+                updateStatistics(guestDataList);
+                applyGuestFilters(false);
+                if (triggerFetch) fetchGuestData();
             } else if (tab === 'giftInput') {
-                divGift.classList.remove("hidden");
-                btnGiftInput.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${t.primary}`;
-                fetchGiftData();
-            } else if (tab === 'profil') {
-                divProf.classList.remove("hidden");
-                btnProf.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${t.primary}`;
-                loadUserProfileData();
+                updateGiftStatistics(giftDataList);
+                applyGiftFilters(false);
+                if (triggerFetch) fetchGiftData();
             }
-        }
-
-        function updateTabUI() {
-            const activeTab = !document.getElementById("tabInputContent").classList.contains("hidden") ? 'input' : 
-                              (!document.getElementById("tabDataContent").classList.contains("hidden") ? 'data' : 
-                              (!document.getElementById("tabGiftContent").classList.contains("hidden") ? 'giftInput' : 'profil'));
-            switchTab(activeTab);
         }
 
         async function fetchGuestData() {
@@ -736,15 +1100,13 @@
                 const res = await fetch(`${WEB_APP_URL}?action=getData&user=${encodeURIComponent(currentUser)}`);
                 const json = await res.json();
                 if (json.status === "success") {
-                    guestDataList = json.data;
-                    renderTable(guestDataList);
+                    guestDataList = json.data || [];
+                    saveLocalCache();
                     updateStatistics(guestDataList);
-                } else {
-                    showPopup(json.message, "Akses Terbatas", "🔒");
-                    logout();
+                    applyGuestFilters(false);
                 }
             } catch (err) {
-                console.error("Gagal muat data", err);
+                console.warn("Gagal sinkronisasi data tamu, mempertahankan cache lokal.");
             }
         }
 
@@ -754,116 +1116,302 @@
                 const json = await res.json();
                 if (json.status === "success") {
                     giftDataList = json.data || [];
-                    renderGiftTable(giftDataList);
-                } else {
-                    // Jika action belum ada di backend Google Apps Script, fallback array lokal/kosong
-                    giftDataList = [];
-                    renderGiftTable(giftDataList);
+                    saveLocalCache();
+                    updateGiftStatistics(giftDataList);
+                    applyGiftFilters(false);
                 }
             } catch (err) {
-                giftDataList = [];
-                renderGiftTable(giftDataList);
+                updateGiftStatistics(giftDataList);
+                applyGiftFilters(false);
             }
         }
 
         function updateStatistics(data) {
             let totalNominal = 0;
             let maxNominal = 0;
-            let totalTamu = data.length;
+            const totalTamu = Array.isArray(data) ? data.length : 0;
 
-            data.forEach(item => {
-                let nom = Number(item.nominal || 0);
-                totalNominal += nom;
-                if (nom > maxNominal) {
-                    maxNominal = nom;
+            if (Array.isArray(data)) {
+                for (let i = 0; i < data.length; i++) {
+                    const nom = parseNominalClean(data[i].nominal);
+                    totalNominal += nom;
+                    if (nom > maxNominal) maxNominal = nom;
                 }
-            });
+            }
 
             document.getElementById("statTotalNominal").textContent = `Rp ${totalNominal.toLocaleString('id-ID')}`;
-            document.getElementById("statTotalTamu").textContent = `${totalTamu} Orang`;
+            document.getElementById("statTotalTamu").textContent = `${totalTamu} ORANG`;
             document.getElementById("statMaxNominal").textContent = `Rp ${maxNominal.toLocaleString('id-ID')}`;
         }
 
-        function renderTable(data) {
+        function updateGiftStatistics(data) {
+            let totalEstimate = 0;
+            const totalItems = Array.isArray(data) ? data.length : 0;
+
+            if (Array.isArray(data)) {
+                for (let i = 0; i < data.length; i++) {
+                    totalEstimate += parseNominalClean(data[i].estimasiHarga || data[i].harga || 0);
+                }
+            }
+
+            document.getElementById("totalGiftCount").textContent = `${totalItems} ITEM`;
+            document.getElementById("totalGiftEstimate").textContent = `Rp ${totalEstimate.toLocaleString('id-ID')}`;
+        }
+
+        // =========================================================
+        // 1. PENCARIAN MULTI-KRITERIA & FILTER RENTANG NOMINAL/KADO
+        // =========================================================
+        function matchesMultiCriteria(textTarget, rawQuery) {
+            if (!rawQuery) return true;
+            const keywords = rawQuery.toLowerCase().trim().split(/\s+/);
+            const target = textTarget.toLowerCase();
+            return keywords.every(kw => target.includes(kw));
+        }
+
+        function matchesPriceRange(amount, rangeKey) {
+            if (rangeKey === 'under100') return amount < 100000;
+            if (rangeKey === '100to500') return amount >= 100000 && amount <= 500000;
+            if (rangeKey === 'above500') return amount > 500000;
+            return true;
+        }
+
+        function applyGuestFilters(resetPage = true) {
+            const query = document.getElementById("searchInput").value;
+            const range = document.getElementById("nominalRangeFilter").value;
+
+            filteredGuestList = guestDataList.filter(item => {
+                const nom = parseNominalClean(item.nominal);
+                const combinedText = `${item.nama || ''} ${item.alamat || ''} ${nom}`;
+                return matchesMultiCriteria(combinedText, query) && matchesPriceRange(nom, range);
+            });
+
+            if (resetPage) guestPage = 1;
+            renderGuestTablePaginated();
+        }
+
+        function resetGuestFilters() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("nominalRangeFilter").value = "all";
+            applyGuestFilters(true);
+        }
+
+        function applyGiftFilters(resetPage = true) {
+            const query = document.getElementById("searchGiftInput").value;
+            const range = document.getElementById("giftPriceRangeFilter").value;
+
+            filteredGiftList = giftDataList.filter(item => {
+                const price = parseNominalClean(item.estimasiHarga || item.harga || 0);
+                const desc = item.deskripsiKado || item.kado || '';
+                const combinedText = `${item.nama || ''} ${item.alamat || ''} ${desc} ${price}`;
+                return matchesMultiCriteria(combinedText, query) && matchesPriceRange(price, range);
+            });
+
+            if (resetPage) giftPage = 1;
+            renderGiftTablePaginated();
+        }
+
+        function resetGiftFilters() {
+            document.getElementById("searchGiftInput").value = "";
+            document.getElementById("giftPriceRangeFilter").value = "all";
+            applyGiftFilters(true);
+        }
+
+        // =========================================================
+        // 2. PAGINATION & DOM FRAGMENT RENDER (PERFORMA TINGGI)
+        // =========================================================
+        function changeGuestPageSize() {
+            const val = document.getElementById("guestPageSize").value;
+            guestLimit = val === "all" ? Infinity : parseInt(val, 10);
+            guestPage = 1;
+            renderGuestTablePaginated();
+        }
+
+        function changeGuestPage(delta) {
+            const totalPages = Math.max(1, Math.ceil(filteredGuestList.length / (guestLimit === Infinity ? filteredGuestList.length || 1 : guestLimit)));
+            guestPage = Math.min(totalPages, Math.max(1, guestPage + delta));
+            renderGuestTablePaginated();
+        }
+
+        function renderGuestTablePaginated() {
             const tbody = document.getElementById("guestTableBody");
             tbody.innerHTML = "";
-            let total = 0;
 
-            if (data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-blue-300">Belum ada data tamu terdaftar.</td></tr>`;
-                document.getElementById("totalNominal").textContent = "Rp 0";
+            const totalItems = filteredGuestList.length;
+            let filteredSum = 0;
+            for (let i = 0; i < totalItems; i++) {
+                filteredSum += parseNominalClean(filteredGuestList[i].nominal);
+            }
+
+            // Update Footer Ringkasan Total
+            document.getElementById("tableGuestFilteredCount").textContent = totalItems;
+            document.getElementById("tableGuestTotalFooter").textContent = `Rp ${filteredSum.toLocaleString('id-ID')}`;
+
+            if (totalItems === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-zinc-500">Tidak ada data tamu yang sesuai kriteria.</td></tr>`;
+                document.getElementById("guestPageInfo").textContent = "Menampilkan 0–0 dari 0 data";
+                document.getElementById("guestPageBadge").textContent = "Hal 1 / 1";
+                document.getElementById("guestPrevBtn").disabled = true;
+                document.getElementById("guestNextBtn").disabled = true;
                 return;
             }
 
-            data.forEach((item, index) => {
-                total += Number(item.nominal || 0);
+            const effectiveLimit = (isPrintingAll || guestLimit === Infinity) ? totalItems : guestLimit;
+            const totalPages = Math.max(1, Math.ceil(totalItems / effectiveLimit));
+            if (guestPage > totalPages) guestPage = totalPages;
+
+            const startIdx = (guestPage - 1) * effectiveLimit;
+            const endIdx = Math.min(startIdx + effectiveLimit, totalItems);
+            const slice = filteredGuestList.slice(startIdx, endIdx);
+
+            // Render cepat menggunakan DocumentFragment (1x DOM Reflow)
+            const fragment = document.createDocumentFragment();
+            slice.forEach((item, idx) => {
+                const rowNumber = startIdx + idx + 1;
+                const nomClean = parseNominalClean(item.nominal);
+                const safeNama = String(item.nama || "").replace(/'/g, "\\'");
+                const safeAlamat = String(item.alamat || "").replace(/'/g, "\\'");
+
                 const tr = document.createElement("tr");
-                tr.className = "border-b border-blue-800/60 hover:bg-blue-800/30 transition";
+                tr.className = "hover:bg-[#1E1E1E] transition";
                 tr.innerHTML = `
-                    <td class="py-3 px-3 text-center text-blue-300 font-medium">${index + 1}</td>
-                    <td class="py-3 px-4 font-semibold text-white">${item.nama}</td>
-                    <td class="py-3 px-4 text-blue-200">${item.alamat}</td>
-                    <td class="py-3 px-4 font-bold text-lime-400">Rp ${Number(item.nominal).toLocaleString('id-ID')}</td>
-                    <td class="py-3 px-4 text-xs text-blue-300 no-print">${item.waktu}</td>
-                    <td class="py-3 px-4 text-center no-print flex justify-center gap-2">
-                        <button onclick="editGuest('${item.id}', '${item.nama}', '${item.alamat}', '${item.nominal}')" class="text-xs px-2.5 py-1 rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-medium">Sunting</button>
-                        <button onclick="promptDeleteGuest('${item.id}', 'guest')" class="text-xs px-2.5 py-1 rounded-lg bg-red-950/50 hover:bg-red-900/60 text-red-400 font-medium border border-red-900/50" title="Hapus">🗑️</button>
+                    <td class="py-3.5 px-3 text-center text-zinc-500 font-medium">${rowNumber}</td>
+                    <td class="py-3.5 px-4 font-semibold text-white">${item.nama}</td>
+                    <td class="py-3.5 px-4 text-zinc-400">${item.alamat}</td>
+                    <td class="py-3.5 px-4 font-bold text-white">Rp ${nomClean.toLocaleString('id-ID')}</td>
+                    <td class="py-3.5 px-4 text-[11px] text-zinc-500 no-print">${formatDisplayTime(item.waktu)}</td>
+                    <td class="py-3.5 px-4 text-center no-print print-hide-col">
+                        <div class="flex justify-center gap-1.5">
+                            <button onclick="editGuest('${item.id}', '${safeNama}', '${safeAlamat}', '${nomClean}')" class="text-[11px] px-2.5 py-1 rounded btn-editorial-secondary font-medium">Sunting</button>
+                            <button onclick="promptDeleteGuest('${item.id}', 'guest')" class="text-[11px] px-2.5 py-1 rounded bg-rose-950/40 hover:bg-rose-900/70 text-rose-400 border border-rose-900/50 transition" title="Hapus">✕</button>
+                        </div>
                     </td>
                 `;
-                tbody.appendChild(tr);
+                fragment.appendChild(tr);
             });
+            tbody.appendChild(fragment);
 
-            document.getElementById("totalNominal").textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            document.getElementById("guestPageInfo").textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} tamu`;
+            document.getElementById("guestPageBadge").textContent = `Hal ${guestPage} / ${totalPages}`;
+            document.getElementById("guestPrevBtn").disabled = guestPage <= 1;
+            document.getElementById("guestNextBtn").disabled = guestPage >= totalPages;
         }
 
-        function renderGiftTable(data) {
+        function changeGiftPageSize() {
+            const val = document.getElementById("giftPageSize").value;
+            giftLimit = val === "all" ? Infinity : parseInt(val, 10);
+            giftPage = 1;
+            renderGiftTablePaginated();
+        }
+
+        function changeGiftPage(delta) {
+            const totalPages = Math.max(1, Math.ceil(filteredGiftList.length / (giftLimit === Infinity ? filteredGiftList.length || 1 : giftLimit)));
+            giftPage = Math.min(totalPages, Math.max(1, giftPage + delta));
+            renderGiftTablePaginated();
+        }
+
+        function renderGiftTablePaginated() {
             const tbody = document.getElementById("giftTableBody");
             tbody.innerHTML = "";
 
-            if (data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-6 text-blue-300">Belum ada data kado tercatat.</td></tr>`;
-                document.getElementById("totalGiftCount").textContent = "0 Item";
+            const totalItems = filteredGiftList.length;
+            let filteredEstimateSum = 0;
+            for (let i = 0; i < totalItems; i++) {
+                filteredEstimateSum += parseNominalClean(filteredGiftList[i].estimasiHarga || filteredGiftList[i].harga || 0);
+            }
+
+            // Update Footer Ringkasan Total Kado
+            document.getElementById("tableGiftFilteredCount").textContent = totalItems;
+            document.getElementById("tableGiftTotalFooter").textContent = `Rp ${filteredEstimateSum.toLocaleString('id-ID')}`;
+
+            if (totalItems === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-zinc-500">Tidak ada data kado yang sesuai kriteria.</td></tr>`;
+                document.getElementById("giftPageInfo").textContent = "Menampilkan 0–0 dari 0 item";
+                document.getElementById("giftPageBadge").textContent = "Hal 1 / 1";
+                document.getElementById("giftPrevBtn").disabled = true;
+                document.getElementById("giftNextBtn").disabled = true;
                 return;
             }
 
-            data.forEach((item, index) => {
+            const effectiveLimit = (isPrintingAll || giftLimit === Infinity) ? totalItems : giftLimit;
+            const totalPages = Math.max(1, Math.ceil(totalItems / effectiveLimit));
+            if (giftPage > totalPages) giftPage = totalPages;
+
+            const startIdx = (giftPage - 1) * effectiveLimit;
+            const endIdx = Math.min(startIdx + effectiveLimit, totalItems);
+            const slice = filteredGiftList.slice(startIdx, endIdx);
+
+            const fragment = document.createDocumentFragment();
+            slice.forEach((item, idx) => {
+                const rowNumber = startIdx + idx + 1;
+                const estPrice = parseNominalClean(item.estimasiHarga || item.harga || 0);
+                const desc = item.deskripsiKado || item.kado || '-';
+                const safeNama = String(item.nama || "").replace(/'/g, "\\'");
+                const safeAlamat = String(item.alamat || "").replace(/'/g, "\\'");
+                const safeDesc = String(desc).replace(/'/g, "\\'");
+
                 const tr = document.createElement("tr");
-                tr.className = "border-b border-blue-800/60 hover:bg-blue-800/30 transition";
+                tr.className = "hover:bg-[#1E1E1E] transition";
                 tr.innerHTML = `
-                    <td class="py-3 px-3 text-center text-blue-300 font-medium">${index + 1}</td>
-                    <td class="py-3 px-4 font-semibold text-white">${item.nama}</td>
-                    <td class="py-3 px-4 text-blue-200">${item.alamat}</td>
-                    <td class="py-3 px-4 text-lime-300 font-medium">${item.deskripsiKado || item.kado || '-'}</td>
-                    <td class="py-3 px-4 text-xs text-blue-300 no-print">${item.waktu || '-'}</td>
-                    <td class="py-3 px-4 text-center no-print flex justify-center gap-2">
-                        <button onclick="editGift('${item.id}', '${item.nama}', '${item.alamat}', '${item.deskripsiKado || item.kado || ''}')" class="text-xs px-2.5 py-1 rounded-lg bg-blue-900 hover:bg-blue-800 text-white font-medium">Sunting</button>
-                        <button onclick="promptDeleteGuest('${item.id}', 'gift')" class="text-xs px-2.5 py-1 rounded-lg bg-red-950/50 hover:bg-red-900/60 text-red-400 font-medium border border-red-900/50" title="Hapus">🗑️</button>
+                    <td class="py-3.5 px-2 text-center text-zinc-500 font-medium">${rowNumber}</td>
+                    <td class="py-3.5 px-3 font-semibold text-white">${item.nama}</td>
+                    <td class="py-3.5 px-3 text-zinc-400">${item.alamat}</td>
+                    <td class="py-3.5 px-3 text-zinc-200">${desc}</td>
+                    <td class="py-3.5 px-3 font-bold text-white">Rp ${estPrice.toLocaleString('id-ID')}</td>
+                    <td class="py-3.5 px-3 text-center no-print print-hide-col">
+                        <div class="flex justify-center gap-1.5">
+                            <button onclick="editGift('${item.id}', '${safeNama}', '${safeAlamat}', '${safeDesc}', '${estPrice}')" class="text-[11px] px-2 py-1 rounded btn-editorial-secondary font-medium">Sunting</button>
+                            <button onclick="promptDeleteGuest('${item.id}', 'gift')" class="text-[11px] px-2 py-1 rounded bg-rose-950/40 hover:bg-rose-900/70 text-rose-400 border border-rose-900/50 transition" title="Hapus">✕</button>
+                        </div>
                     </td>
                 `;
-                tbody.appendChild(tr);
+                fragment.appendChild(tr);
             });
+            tbody.appendChild(fragment);
 
-            document.getElementById("totalGiftCount").textContent = `${data.length} Item`;
+            document.getElementById("giftPageInfo").textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} item`;
+            document.getElementById("giftPageBadge").textContent = `Hal ${giftPage} / ${totalPages}`;
+            document.getElementById("giftPrevBtn").disabled = giftPage <= 1;
+            document.getElementById("giftNextBtn").disabled = giftPage >= totalPages;
         }
 
-        function filterData() {
-            const query = document.getElementById("searchInput").value.toLowerCase();
-            const filtered = guestDataList.filter(item => 
-                item.nama.toLowerCase().includes(query) || item.alamat.toLowerCase().includes(query)
-            );
-            renderTable(filtered);
+        // =========================================================
+        // 3. KONTROL MODE CETAK PDF RAPI (ORIENTASI + FULL ROWS + FOOTER)
+        // =========================================================
+        function printSectionData(section) {
+            const orientation = section === 'gift' 
+                ? document.getElementById("printOrientationGift").value 
+                : document.getElementById("printOrientationGuest").value;
+
+            // Terapkan orientasi Portrait / Landscape secara dinamis
+            document.getElementById("dynamicPrintStyle").textContent = `@page { size: ${orientation}; margin: 12mm; }`;
+
+            const nowStr = "Waktu Cetak: " + new Date().toLocaleString('id-ID');
+            document.getElementById("printTimestampGuest").textContent = nowStr;
+            document.getElementById("printTimestampGift").textContent = nowStr;
+
+            // Tampilkan keterangan filter aktif di kop cetak
+            const rangeSelect = document.getElementById("nominalRangeFilter");
+            const rangeLabel = rangeSelect.options[rangeSelect.selectedIndex].text;
+            document.getElementById("printFilterSummary").textContent = `Filter: ${rangeLabel}`;
+
+            // Render seluruh baris sebelum dialog print terbuka agar tidak terpotong paginasi
+            isPrintingAll = true;
+            if (section === 'gift') renderGiftTablePaginated();
+            else renderGuestTablePaginated();
+
+            window.print();
+
+            // Kembalikan paginasi setelah cetak selesai
+            setTimeout(() => {
+                isPrintingAll = false;
+                if (section === 'gift') renderGiftTablePaginated();
+                else renderGuestTablePaginated();
+            }, 300);
         }
 
-        function filterGiftData() {
-            const query = document.getElementById("searchGiftInput").value.toLowerCase();
-            const filtered = giftDataList.filter(item => 
-                item.nama.toLowerCase().includes(query) || 
-                item.alamat.toLowerCase().includes(query) || 
-                (item.deskripsiKado || item.kado || '').toLowerCase().includes(query)
-            );
-            renderGiftTable(filtered);
-        }
-
+        // =========================================================
+        // CRUD TAMU & KADO (OPTIMISTIC UI + LOCAL PERSISTENCE)
+        // =========================================================
         function promptDeleteGuest(id, type = 'guest') {
             pendingDeleteId = id;
             pendingDeleteType = type;
@@ -881,6 +1429,18 @@
             const type = pendingDeleteType;
             closeDeleteModal();
 
+            if (type === 'gift') {
+                giftDataList = giftDataList.filter(item => String(item.id) !== String(id));
+                saveLocalCache();
+                updateGiftStatistics(giftDataList);
+                applyGiftFilters(false);
+            } else {
+                guestDataList = guestDataList.filter(item => String(item.id) !== String(id));
+                saveLocalCache();
+                updateStatistics(guestDataList);
+                applyGuestFilters(false);
+            }
+
             const actionName = type === 'gift' ? "deleteGift" : "deleteGuest";
 
             try {
@@ -889,36 +1449,21 @@
                     body: JSON.stringify({ action: actionName, user: currentUser, guestId: id, giftId: id })
                 });
                 const json = await res.json();
-
                 if (json.status === "success") {
-                    showPopup("Data berhasil dihapus!", "Berhasil", "🗑️");
                     if (type === 'gift') fetchGiftData();
                     else fetchGuestData();
-                } else {
-                    showPopup(json.message, "Gagal", "❌");
                 }
             } catch (err) {
-                // Fallback penghapusan lokal jika backend belum mendukung endpoint gift terpisah
-                if (type === 'gift') {
-                    giftDataList = giftDataList.filter(item => item.id !== id);
-                    renderGiftTable(giftDataList);
-                    showPopup("Data kado berhasil dihapus!", "Berhasil", "🗑️");
-                } else {
-                    showPopup("Terjadi kesalahan koneksi saat menghapus data.", "Kesalahan", "❌");
-                }
+                console.warn("Penghapusan disinkronkan secara lokal.");
             }
         });
-
-        function printGuestData() {
-            window.print();
-        }
 
         async function handleFormSubmit(e) {
             e.preventDefault();
             const id = document.getElementById("editRowId").value;
             const nama = document.getElementById("guestName").value.trim();
             const alamat = document.getElementById("guestAddress").value.trim();
-            const rawNominal = document.getElementById("guestAmount").value.replace(/\./g, '');
+            const rawNominal = parseNominalClean(document.getElementById("guestAmount").value);
 
             cachedFormPayload = {
                 action: id ? "updateGuest" : "addGuest",
@@ -928,8 +1473,8 @@
 
             if (!id) {
                 const isDuplicate = guestDataList.some(item => 
-                    item.nama.trim().toLowerCase() === nama.toLowerCase() && 
-                    item.alamat.trim().toLowerCase() === alamat.toLowerCase()
+                    String(item.nama).trim().toLowerCase() === nama.toLowerCase() && 
+                    String(item.alamat).trim().toLowerCase() === alamat.toLowerCase()
                 );
 
                 if (isDuplicate) {
@@ -939,60 +1484,6 @@
             }
 
             executeGuestSubmit(cachedFormPayload);
-        }
-
-        async function handleGiftFormSubmit(e) {
-            e.preventDefault();
-            const id = document.getElementById("editGiftRowId").value;
-            const nama = document.getElementById("giftName").value.trim();
-            const alamat = document.getElementById("giftAddress").value.trim();
-            const deskripsiKado = document.getElementById("giftDescription").value.trim();
-
-            const btn = document.getElementById("submitGiftBtn");
-            btn.textContent = "Menyimpan...";
-
-            const actionName = id ? "updateGift" : "addGift";
-            const payload = {
-                action: actionName,
-                user: currentUser,
-                gift: { id: id, nama: nama, alamat: alamat, deskripsiKado: deskripsiKado }
-            };
-
-            try {
-                const res = await fetch(WEB_APP_URL, {
-                    method: "POST",
-                    body: JSON.stringify(payload)
-                });
-                const json = await res.json();
-
-                if (json.status === "success") {
-                    showInlineNotification(id ? "✅ Data kado berhasil diperbarui!" : "✅ Data kado berhasil disimpan!", true, true);
-                    resetGiftForm();
-                    fetchGiftData();
-                } else {
-                    showInlineNotification("❌ " + json.message, false, true);
-                }
-            } catch (err) {
-                // Fallback penyimpanan lokal sementara jika backend apps script belum di-update handler kado-nya
-                const newGift = {
-                    id: id || ('GIFT_' + Date.now()),
-                    nama: nama,
-                    alamat: alamat,
-                    deskripsiKado: deskripsiKado,
-                    waktu: new Date().toLocaleString('id-ID')
-                };
-                if (id) {
-                    let idx = giftDataList.findIndex(g => g.id === id);
-                    if (idx !== -1) giftDataList[idx] = newGift;
-                } else {
-                    giftDataList.unshift(newGift);
-                }
-                renderGiftTable(giftDataList);
-                showInlineNotification("✅ Data kado berhasil disimpan!", true, true);
-                resetGiftForm();
-            } finally {
-                btn.textContent = "Simpan Data Kado";
-            }
         }
 
         function closeDuplicateModal() {
@@ -1010,6 +1501,30 @@
         async function executeGuestSubmit(payload) {
             const btn = document.getElementById("submitBtn");
             btn.textContent = "Menyimpan...";
+            btn.disabled = true;
+
+            const tempId = payload.guest.id || ('TEMP_' + Date.now());
+            const optimisticRecord = {
+                id: tempId,
+                nama: payload.guest.nama,
+                alamat: payload.guest.alamat,
+                nominal: payload.guest.nominal,
+                waktu: new Date().toISOString()
+            };
+
+            if (payload.guest.id) {
+                const idx = guestDataList.findIndex(g => String(g.id) === String(payload.guest.id));
+                if (idx !== -1) guestDataList[idx] = optimisticRecord;
+            } else {
+                guestDataList.unshift(optimisticRecord);
+            }
+
+            saveLocalCache();
+            updateStatistics(guestDataList);
+            applyGuestFilters(true);
+
+            showInlineNotification(payload.guest.id ? "✓ Data tamu berhasil diperbarui!" : "✓ Data tamu berhasil disimpan!");
+            resetForm();
 
             try {
                 const res = await fetch(WEB_APP_URL, {
@@ -1019,48 +1534,107 @@
                 const json = await res.json();
 
                 if (json.status === "success") {
-                    showInlineNotification(payload.guest.id ? "✅ Data tamu berhasil diperbarui!" : "✅ Data tamu berhasil disimpan!");
-                    resetForm();
                     fetchGuestData();
-                } else {
-                    showInlineNotification("❌ " + json.message, false);
                 }
             } catch (err) {
-                showInlineNotification("❌ Gagal menyimpan data tamu.", false);
+                console.warn("Data tersimpan di cache lokal.");
             } finally {
-                btn.textContent = "Simpan Data Tamu";
+                btn.textContent = "Simpan Data Tamu ↗";
+                btn.disabled = false;
                 cachedFormPayload = null;
             }
         }
 
+        async function handleGiftFormSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById("editGiftRowId").value;
+            const nama = document.getElementById("giftName").value.trim();
+            const alamat = document.getElementById("giftAddress").value.trim();
+            const deskripsiKado = document.getElementById("giftDescription").value.trim();
+            const estimasiHarga = parseNominalClean(document.getElementById("giftEstimatePrice").value);
+
+            const btn = document.getElementById("submitGiftBtn");
+            btn.textContent = "Menyimpan...";
+            btn.disabled = true;
+
+            const optimisticGift = {
+                id: id || ('GIFT_' + Date.now()),
+                nama: nama,
+                alamat: alamat,
+                deskripsiKado: deskripsiKado,
+                estimasiHarga: estimasiHarga,
+                waktu: new Date().toISOString()
+            };
+
+            if (id) {
+                const idx = giftDataList.findIndex(g => String(g.id) === String(id));
+                if (idx !== -1) giftDataList[idx] = optimisticGift;
+            } else {
+                giftDataList.unshift(optimisticGift);
+            }
+
+            saveLocalCache();
+            updateGiftStatistics(giftDataList);
+            applyGiftFilters(true);
+            showInlineNotification(id ? "✓ Data kado berhasil diperbarui!" : "✓ Data kado berhasil disimpan!", true, true);
+            resetGiftForm();
+
+            const payload = {
+                action: id ? "updateGift" : "addGift",
+                user: currentUser,
+                gift: optimisticGift
+            };
+
+            try {
+                const res = await fetch(WEB_APP_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                if (json.status === "success") {
+                    fetchGiftData();
+                }
+            } catch (err) {
+                console.warn("Data kado tersimpan di cache lokal.");
+            } finally {
+                btn.textContent = "Simpan Data Kado ↗";
+                btn.disabled = false;
+            }
+        }
+
         function editGuest(id, nama, alamat, nominal) {
-            switchTab('input');
+            switchTab('input', false);
             document.getElementById("editRowId").value = id;
             document.getElementById("guestName").value = nama;
             document.getElementById("guestAddress").value = alamat;
-            document.getElementById("guestAmount").value = Number(nominal).toLocaleString('id-ID');
-            document.getElementById("submitBtn").textContent = "Perbarui Data Tamu";
+            document.getElementById("guestAmount").value = parseNominalClean(nominal).toLocaleString('id-ID');
+            document.getElementById("submitBtn").textContent = "Perbarui Data Tamu ↗";
+            document.getElementById("cancelEditGuestBtn").classList.remove("hidden");
         }
 
-        function editGift(id, nama, alamat, deskripsiKado) {
-            switchTab('giftInput');
+        function editGift(id, nama, alamat, deskripsiKado, estimasiHarga) {
+            switchTab('giftInput', false);
             document.getElementById("editGiftRowId").value = id;
             document.getElementById("giftName").value = nama;
             document.getElementById("giftAddress").value = alamat;
             document.getElementById("giftDescription").value = deskripsiKado;
-            document.getElementById("submitGiftBtn").textContent = "Perbarui Data Kado";
+            document.getElementById("giftEstimatePrice").value = parseNominalClean(estimasiHarga).toLocaleString('id-ID');
+            document.getElementById("submitGiftBtn").textContent = "Perbarui Data Kado ↗";
+            document.getElementById("cancelEditGiftBtn").classList.remove("hidden");
         }
 
         function resetForm() {
             document.getElementById("guestForm").reset();
             document.getElementById("editRowId").value = "";
-            document.getElementById("submitBtn").textContent = "Simpan Data Tamu";
+            document.getElementById("submitBtn").textContent = "Simpan Data Tamu ↗";
+            document.getElementById("cancelEditGuestBtn").classList.add("hidden");
         }
 
         function resetGiftForm() {
             document.getElementById("giftForm").reset();
             document.getElementById("editGiftRowId").value = "";
-            document.getElementById("submitGiftBtn").textContent = "Simpan Data Kado";
+            document.getElementById("submitGiftBtn").textContent = "Simpan Data Kado ↗";
+            document.getElementById("cancelEditGiftBtn").classList.add("hidden");
         }
     </script>
 </body>
